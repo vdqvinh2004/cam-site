@@ -284,7 +284,17 @@ def theme_switch(lang):
     return f'<div class="theme" role="group" aria-label="{t["theme"]}">{buttons}</div>'
 
 
-def page(lang, path, title, description, body, current=None):
+def favicon(prefix, app):
+    """The Cam Group mark on shared pages; on an app page, that app's own icon in the system appearance."""
+    if app is None:
+        return f'<link rel="icon" href="{prefix}assets/img/favicon.svg" type="image/svg+xml">'
+    base = f"{prefix}assets/img/{app['icon']}-favicon"
+    return (f'<link rel="icon" href="{base}-light.png" media="(prefers-color-scheme: light)">\n'
+            f'<link rel="icon" href="{base}-dark.png" media="(prefers-color-scheme: dark)">\n'
+            f'<link rel="apple-touch-icon" href="{base}-light.png">')
+
+
+def page(lang, path, title, description, body, current=None, app=None):
     """path: the page's folder relative to the language root ('' or 'camlid/')."""
     t = UI[lang]
     depth = path.count("/") + (1 if lang == "vi" else 0)
@@ -306,7 +316,7 @@ def page(lang, path, title, description, body, current=None):
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <script>try{{var c=localStorage.getItem("cam-theme");if(c==="light"||c==="dark")document.documentElement.dataset.theme=c}}catch(e){{}}</script>
-<link rel="icon" href="{prefix}assets/img/favicon.png">
+{favicon(prefix, app)}
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <link rel="alternate" hreflang="{other_lang}" href="{other}">
 </head>
@@ -401,6 +411,7 @@ def app_page(lang, a):
 <section><h2>{t['features']}</h2><ul class="features">{features}</ul></section>
 <section id="install"><h2>{t['install']}</h2>
 <p>{t['install_intro'].format(**fmt)}</p>
+<div class="actions">{download_button(a, lang)}</div>
 <ol class="steps">{steps}</ol>
 <details><summary>{t['terminal']}</summary><pre><code>xattr -dr com.apple.quarantine /Applications/{a['app']}</code></pre></details>
 <details><summary>{t['verify']}</summary><p>{t['verify_text']}</p>
@@ -411,7 +422,7 @@ codesign -dv --verbose=2 /Applications/{a['app']} 2&gt;&amp;1 | grep Authority</
 <section><h2>{t['privacy']}</h2><p>{a['privacy'][lang]}</p></section>
 </div>"""
     title = f"{a['name']}: {a['tagline'][lang]}"
-    return page(lang, f"{a['slug']}/", title, a["summary"][lang], body, current=a["slug"])
+    return page(lang, f"{a['slug']}/", title, a["summary"][lang], body, current=a["slug"], app=a)
 
 
 def main():

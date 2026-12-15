@@ -10,7 +10,9 @@
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <script>try{var c=localStorage.getItem("cam-theme");if(c==="light"||c==="dark")document.documentElement.dataset.theme=c}catch(e){}</script>
-<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="icon" href="../../assets/img/camlid-favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../../assets/img/camlid-favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/img/camlid-favicon-light.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" hreflang="en" href="../../camlid/">
 </head>
@@ -39,6 +41,7 @@
 <section><h2>Tính năng</h2><ul class="features"><li><b>Nhận ra agent.</b> Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. Không cài hook hay plugin: CamLid chỉ quan sát.</li><li><b>Auto và Timed.</b> Auto giữ máy thức khi agent bạn chọn đang chạy, xong thì cho ngủ. Timed giữ máy thức trong thời gian bạn đặt.</li><li><b>Gập máy vẫn chạy.</b> Một helper nhỏ chạy quyền root giữ máy thức khi gập, và trả lại cài đặt ngủ nếu CamLid thoát hay bị lỗi.</li><li><b>Tự dừng an toàn.</b> Pin yếu, máy nóng, rút sạc hoặc hết giờ sẽ kết thúc phiên, và menu cho biết lý do.</li><li><b>Thông báo.</b> Khi agent xong việc hoặc sắp phải dừng, gửi cả tới điện thoại qua ntfy hoặc Telegram (tuỳ chọn).</li><li><b>Cho script.</b> Lệnh camlid, Shortcuts, link camlid:// và phím tắt ⌃⌥⌘K.</li></ul></section>
 <section id="install"><h2>Cài đặt</h2>
 <p>CamLid không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-lid" href="https://github.com/vdqvinh2004/cam-lid/releases/latest">Tải về <small data-version></small></a></div>
 <ol class="steps"><li>Bấm <b>Tải về</b> ở trên để lấy <code>CamLid-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Mở file zip và kéo <b>CamLid.app</b> vào <b>Applications</b>.</li><li>Mở CamLid. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.</li><li>Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh CamLid và nhập mật khẩu máy. CamLid sẽ mở.</li></ol>
 <details><summary>Hoặc gỡ chặn bằng Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamLid.app</code></pre></details>
 <details><summary>Kiểm tra file tải về trước khi mở</summary><p>Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của Cam Group, tên <i>CamLid Release Signing</i>.</p>

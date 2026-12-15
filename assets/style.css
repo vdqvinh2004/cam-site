@@ -128,7 +128,8 @@ header.site nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 .btn.ghost { border-color: var(--line-strong); color: var(--text); background: var(--panel); }
 .btn.ghost:hover { border-color: color-mix(in srgb, var(--orange) 60%, var(--line-strong)); }
 .btn small { font-weight: 500; opacity: 0.72; font-variant-numeric: tabular-nums; }
-.btn small:empty { display: none; }
+/* Room for the version release.js fills in, so the button does not grow after load. */
+.btn small[data-version] { display: inline-block; min-width: 5ch; text-align: left; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
 
 /* Home hero: the message, and the three apps on the README backdrop. */

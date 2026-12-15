@@ -10,7 +10,9 @@
 <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <script>try{var c=localStorage.getItem("cam-theme");if(c==="light"||c==="dark")document.documentElement.dataset.theme=c}catch(e){}</script>
-<link rel="icon" href="../assets/img/favicon.png">
+<link rel="icon" href="../assets/img/camface-favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/img/camface-favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../assets/img/camface-favicon-light.png">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="vi" href="../vi/camface/">
 </head>
@@ -39,6 +41,7 @@
 <section><h2>What it does</h2><ul class="features"><li><b>Face ID-style enrollment.</b> Look straight, then turn your head until the ring is full. Face samples go to your login Keychain; no images are kept.</li><li><b>Unlock on wake.</b> Open the lid or wake the display and the scan starts. A match needs your face on 3 frames and a blink or small head turn.</li><li><b>Careful typing.</b> The password goes only to the Lock Screen, never to the app in front, and only while the same session is locked.</li><li><b>Safety pause.</b> After 3 failed scans, a restart or a wrong password, face unlock waits until you unlock once with your password.</li></ul></section>
 <section id="install"><h2>Install</h2>
 <p>CamFace has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; later versions install from Settings › Updates.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-face" href="https://github.com/vdqvinh2004/cam-face/releases/latest">Download <small data-version></small></a></div>
 <ol class="steps"><li>Click <b>Download</b> above to get <code>CamFace-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Open the zip and drag <b>CamFace.app</b> into <b>Applications</b>.</li><li>Open CamFace. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.</li><li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to CamFace. Confirm with your password, and CamFace opens.</li></ol>
 <details><summary>Or clear the block in Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamFace.app</code></pre></details>
 <details><summary>Check the download first</summary><p>Every release's notes list the zip's SHA-256. All Cam apps are signed with the Cam Group certificate, named <i>CamLid Release Signing</i>.</p>
