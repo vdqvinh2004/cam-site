@@ -36,6 +36,7 @@
 <div class="warn" role="note"><strong>Không phải Face ID</strong>Camera thường không có cảm biến độ sâu: ảnh chụp hay màn hình điện thoại bị chặn, nhưng video hoặc mặt nạ có thể lọt qua. Đọc <a href="https://github.com/vdqvinh2004/cam-face/blob/main/SECURITY.md">SECURITY.md</a> trước và chỉ dùng trên máy của bạn.</div>
 </div>
 </section>
+<section id="try" class="pg-section" aria-labelledby="try-h"><h2 id="try-h">Dùng thử</h2><p class="pg-intro">Chọn ai đang ngồi trước máy, rồi đánh thức Mac. Đây là mô phỏng: trang này không bao giờ dùng camera của bạn.</p><div class="pg pg-camface" data-pg="camface"><noscript>JavaScript is needed for this demo.</noscript></div><script type="application/json" id="pg-text">{"h": "Dùng thử", "intro": "Chọn ai đang ngồi trước máy, rồi đánh thức Mac. Đây là mô phỏng: trang này không bao giờ dùng camera của bạn.", "who_h": "Trước camera", "who": {"you": "Bạn", "other": "Người khác", "photo": "Ảnh chụp của bạn", "nobody": "Không ai"}, "actions_h": "Thao tác", "wake": "Đánh thức Mac", "lock": "Khoá lại", "restart": "Khởi động lại", "type": "Gõ mật khẩu", "user": "Bạn", "enter": "Nhập mật khẩu", "lockscreen": "Màn hình khoá", "unlocked": "Đã mở khóa", "asleep": "Máy đang ngủ. Đánh thức Mac để bắt đầu quét.", "scanning": "Đang quét", "frame": "Khuôn mặt của bạn: khung {n}/3", "blink": "Đã khớp. Hãy chớp mắt hoặc xoay nhẹ đầu.", "typing": "Đã nhận ra, đang gõ mật khẩu", "no_face": "Không thấy mặt. Hãy nhìn vào camera.", "other": "Không phải khuôn mặt đã đăng ký. Không khớp lần {n}/3.", "photo": "Trông như ảnh chụp hoặc màn hình. Không khớp lần {n}/3.", "paused_fail": "Tạm dừng sau 3 lần không khớp. Mở khóa bằng mật khẩu một lần để bật lại.", "paused_restart": "Tạm dừng vì máy vừa khởi động lại. Mở khóa bằng mật khẩu một lần để bật lại.", "by_password": "Đã mở khóa bằng mật khẩu. Mở khóa bằng khuôn mặt đã bật lại."}</script></section>
 
 
 <section><h2>Tính năng</h2><ul class="features"><li><b>Đăng ký như Face ID.</b> Nhìn thẳng, rồi xoay đầu tới khi vòng tròn đầy. Mẫu khuôn mặt lưu trong Keychain; không giữ ảnh nào.</li><li><b>Mở khoá khi thức dậy.</b> Mở nắp hoặc đánh thức màn hình là bắt đầu quét. Cần khuôn mặt bạn trong 3 khung hình và một cái chớp mắt hoặc xoay đầu nhẹ.</li><li><b>Gõ mật khẩu cẩn thận.</b> Mật khẩu chỉ gửi tới màn hình khoá, không bao giờ tới app đang mở, và chỉ khi đúng phiên đó còn khoá.</li><li><b>Tạm dừng an toàn.</b> Sau 3 lần quét hỏng, khởi động lại hoặc sai mật khẩu, face unlock chờ tới khi bạn mở bằng mật khẩu một lần.</li></ul></section>
@@ -58,5 +59,6 @@ codesign -dv --verbose=2 /Applications/CamFace.app 2&gt;&amp;1 | grep Authority<
 </div></footer>
 <script src="../../assets/theme.js" defer></script>
 <script src="../../assets/release.js" defer></script>
+<script src="../../assets/playground.js" defer></script>
 </body>
 </html>

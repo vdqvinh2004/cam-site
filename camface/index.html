@@ -36,6 +36,7 @@
 <div class="warn" role="note"><strong>Not Face ID</strong>A normal camera has no depth sensor: a photo or an obvious phone screen is blocked, but a video or a mask can get through. Read <a href="https://github.com/vdqvinh2004/cam-face/blob/main/SECURITY.md">SECURITY.md</a> first and use it only on your own Mac.</div>
 </div>
 </section>
+<section id="try" class="pg-section" aria-labelledby="try-h"><h2 id="try-h">Try it</h2><p class="pg-intro">Pick who is in front of the Mac, then wake it. A simulation: this page never uses your camera.</p><div class="pg pg-camface" data-pg="camface"><noscript>JavaScript is needed for this demo.</noscript></div><script type="application/json" id="pg-text">{"h": "Try it", "intro": "Pick who is in front of the Mac, then wake it. A simulation: this page never uses your camera.", "who_h": "In front of the camera", "who": {"you": "You", "other": "Someone else", "photo": "A photo of you", "nobody": "Nobody"}, "actions_h": "Actions", "wake": "Wake the Mac", "lock": "Lock again", "restart": "Restart the Mac", "type": "Type the password", "user": "You", "enter": "Enter Password", "lockscreen": "Lock Screen", "unlocked": "Unlocked", "asleep": "Asleep. Wake the Mac to start a scan.", "scanning": "Scanning", "frame": "Your face: frame {n} of 3", "blink": "Matched. Blink or turn your head a little.", "typing": "Recognized, typing password", "no_face": "No face seen. Look at the camera.", "other": "Not the enrolled face. Failed match {n} of 3.", "photo": "This looks like a photo or a screen. Failed match {n} of 3.", "paused_fail": "Paused after 3 failed matches. Unlock once with the password to turn it back on.", "paused_restart": "Paused because the Mac restarted. Unlock once with the password to turn it back on.", "by_password": "Unlocked with the password. Face unlock is back on."}</script></section>
 
 
 <section><h2>What it does</h2><ul class="features"><li><b>Face ID-style enrollment.</b> Look straight, then turn your head until the ring is full. Face samples go to your login Keychain; no images are kept.</li><li><b>Unlock on wake.</b> Open the lid or wake the display and the scan starts. A match needs your face on 3 frames and a blink or small head turn.</li><li><b>Careful typing.</b> The password goes only to the Lock Screen, never to the app in front, and only while the same session is locked.</li><li><b>Safety pause.</b> After 3 failed scans, a restart or a wrong password, face unlock waits until you unlock once with your password.</li></ul></section>
@@ -58,5 +59,6 @@ codesign -dv --verbose=2 /Applications/CamFace.app 2&gt;&amp;1 | grep Authority<
 </div></footer>
 <script src="../assets/theme.js" defer></script>
 <script src="../assets/release.js" defer></script>
+<script src="../assets/playground.js" defer></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 All text lives here; the HTML files are generated and committed, so GitHub Pages serves them as they are.
 Run: python3 build.py   (standard library only)
 """
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -228,6 +229,124 @@ APPS = [
 ]
 
 
+# The "Try it" demo on each app page: strings for assets/playground.js, which draws it. Wording follows each app's
+# own English and Vietnamese strings where the app has them.
+PLAYGROUND = {
+    "camnotch": {
+        "en": {
+            "h": "Try it", "intro": "Turn activities on and watch the island. Hover over the notch, or focus it and press Enter, to open it. "
+                                    "A simplified demo: the app follows what macOS reports.",
+            "acts_h": "Activities", "notices_h": "Notices", "toggle": "Open the island", "close": "Close the island",
+            "acts": {"music": "Music", "call": "FaceTime call", "recording": "Screen recording", "download": "Download", "event": "Meeting now"},
+            "notices": {"power": "Plug in the charger", "airpods": "Connect AirPods", "volume": "Volume up", "focus": "Turn on Focus"},
+            "facetime": "FaceTime", "video_call": "Video call", "recording": "Recording", "started": "Started {t}",
+            "file": "CamNotch-1.1.0.dmg", "downloading": "Downloading", "finished": "Download finished",
+            "event": "Design review", "calendar": "Work", "left": "{n} min left", "open_cal": "Open Calendar",
+            "track": "Late Night Drive", "artist": "Cam Radio", "prev": "Previous track", "play": "Play", "pause": "Pause", "next": "Next track",
+            "power": "Power connected", "airpods": "AirPods Pro", "focus": "Focus", "on": "On", "volume": "Volume",
+            "live": "Live", "nothing": "Nothing playing", "nothing_d": "Play something in any app and it shows here.",
+            "page": "Page {n}",
+        },
+        "vi": {
+            "h": "Dùng thử", "intro": "Bật các hoạt động và xem island thay đổi. Rê chuột vào notch, hoặc chọn nó rồi nhấn Enter, để mở. "
+                                     "Bản mô phỏng rút gọn: app thật theo các sự kiện macOS báo.",
+            "acts_h": "Hoạt động", "notices_h": "Thông báo", "toggle": "Mở island", "close": "Đóng island",
+            "acts": {"music": "Nghe nhạc", "call": "Gọi FaceTime", "recording": "Ghi màn hình", "download": "Tải file", "event": "Cuộc họp"},
+            "notices": {"power": "Cắm sạc", "airpods": "Kết nối AirPods", "volume": "Tăng âm lượng", "focus": "Bật Tập trung"},
+            "facetime": "FaceTime", "video_call": "Gọi video", "recording": "Đang ghi", "started": "Bắt đầu {t}",
+            "file": "CamNotch-1.1.0.dmg", "downloading": "Đang tải về", "finished": "Đã tải xong",
+            "event": "Họp nhóm thiết kế", "calendar": "Công việc", "left": "còn {n} phút", "open_cal": "Mở Lịch",
+            "track": "Late Night Drive", "artist": "Cam Radio", "prev": "Bài trước", "play": "Phát", "pause": "Tạm dừng", "next": "Bài tiếp theo",
+            "power": "Đã cắm sạc", "airpods": "AirPods Pro", "focus": "Tập trung", "on": "Bật", "volume": "Âm lượng",
+            "live": "Đang diễn ra", "nothing": "Không có gì đang phát", "nothing_d": "Phát nội dung trong bất kỳ ứng dụng nào để hiện ở đây.",
+            "page": "Trang {n}",
+        },
+    },
+    "camlid": {
+        "en": {
+            "h": "Try it", "intro": "Start a session, let an agent work, close the lid. A simplified demo with the default settings: "
+                                    "closed lid set up, Sleep when done after 2 minutes (counted faster here), sessions only on the charger.",
+            "controls": "The Mac", "agent_start": "Start a Claude Code task", "agent_stop": "Finish the task",
+            "lid_close": "Close the lid", "lid_open": "Open the lid", "unplug": "Unplug the charger", "plug": "Plug in the charger",
+            "heat": "Heat the battery to 45 °C", "cool": "Cool the battery",
+            "ready": "Ready", "waiting": "Waiting for agents", "protected": "Protected", "grace": "Waiting after work", "stopped": "Stopped — safety",
+            "auto": "Auto", "timed": "Timed", "sleep_done": "Sleep when done", "after": "After 2 min", "in": "In {t}",
+            "working": "1 working", "idle": "idle", "open": "Open", "closed": "Closed",
+            "awake": "Awake", "asleep": "Asleep", "dashboard": "CamLid Dashboard", "mac": "The Mac",
+            "why": {
+                "none_open": "No session: macOS sleeps on its own schedule.",
+                "none_closed": "No session: the Mac sleeps when the lid closes, as usual.",
+                "wait_open": "Auto waits for a picked agent to work. None is working yet, so nothing is held.",
+                "wait_closed": "Auto waits for a picked agent to work. None is working, so the Mac sleeps.",
+                "work_open": "Claude Code is working: CamLid keeps the Mac awake.",
+                "work_closed": "Claude Code is working: CamLid keeps the closed Mac awake and locks the screen.",
+                "grace": "The work ended. Sleep when done: the Mac may sleep in {t}.",
+                "timed": "Timed: awake for 45 min, whatever the agents do.",
+                "unplugged": "Stopped by safety: the charger was unplugged. Sessions run only on the charger by default.",
+                "refused": "Plug in the charger to start: sessions run only on the charger by default.",
+                "ended_open": "Sleep when done: the work ended, so the session ended. macOS sleeps on its own schedule again.",
+                "ended_closed": "Sleep when done: the work ended, so the session ended and the closed Mac sleeps.",
+                "heat": "Stopped by safety: the battery reached 45 °C with the lid closed. Closed lid stays refused until it is below 40 °C.",
+            },
+        },
+        "vi": {
+            "h": "Dùng thử", "intro": "Bắt đầu một phiên, cho agent chạy, rồi gập máy. Bản mô phỏng rút gọn với cài đặt mặc định: "
+                                     "đã thiết lập gập máy, Ngủ khi xong sau 2 phút (ở đây đếm nhanh hơn), phiên chỉ chạy khi đang sạc.",
+            "controls": "Máy Mac", "agent_start": "Chạy một task Claude Code", "agent_stop": "Task xong",
+            "lid_close": "Gập máy", "lid_open": "Mở máy", "unplug": "Rút sạc", "plug": "Cắm sạc",
+            "heat": "Pin nóng tới 45 °C", "cool": "Làm mát pin",
+            "ready": "Sẵn sàng", "waiting": "Đang chờ tác nhân", "protected": "Được bảo vệ", "grace": "Đang chờ sau khi làm việc", "stopped": "Đã dừng — an toàn",
+            "auto": "Tự động", "timed": "Hẹn giờ", "sleep_done": "Ngủ khi xong", "after": "Sau 2 phút", "in": "Còn {t}",
+            "working": "1 đang chạy", "idle": "rảnh", "open": "Mở", "closed": "Đóng",
+            "awake": "Đang thức", "asleep": "Đang ngủ", "dashboard": "Dashboard CamLid", "mac": "Máy Mac",
+            "why": {
+                "none_open": "Chưa có phiên: macOS ngủ theo lịch riêng của nó.",
+                "none_closed": "Chưa có phiên: gập máy là máy ngủ, như bình thường.",
+                "wait_open": "Tự động chờ một agent đã chọn bắt đầu chạy. Chưa có agent nào chạy nên chưa giữ gì.",
+                "wait_closed": "Tự động chờ một agent đã chọn bắt đầu chạy. Không có agent nào chạy nên máy ngủ.",
+                "work_open": "Claude Code đang chạy: CamLid giữ máy thức.",
+                "work_closed": "Claude Code đang chạy: CamLid giữ máy thức khi gập và khoá màn hình.",
+                "grace": "Agent đã xong việc. Ngủ khi xong: máy được ngủ sau {t}.",
+                "timed": "Hẹn giờ: thức trong 45 phút, bất kể agent làm gì.",
+                "unplugged": "Dừng vì an toàn: sạc bị rút. Mặc định phiên chỉ chạy khi đang sạc.",
+                "refused": "Cắm sạc để bắt đầu: mặc định phiên chỉ chạy khi đang sạc.",
+                "ended_open": "Ngủ khi xong: agent đã xong nên phiên kết thúc. macOS lại ngủ theo lịch riêng.",
+                "ended_closed": "Ngủ khi xong: agent đã xong nên phiên kết thúc, máy đang gập nên ngủ.",
+                "heat": "Dừng vì an toàn: pin đạt 45 °C khi gập máy. Chế độ gập máy bị từ chối tới khi pin dưới 40 °C.",
+            },
+        },
+    },
+    "camface": {
+        "en": {
+            "h": "Try it", "intro": "Pick who is in front of the Mac, then wake it. A simulation: this page never uses your camera.",
+            "who_h": "In front of the camera", "who": {"you": "You", "other": "Someone else", "photo": "A photo of you", "nobody": "Nobody"},
+            "actions_h": "Actions", "wake": "Wake the Mac", "lock": "Lock again", "restart": "Restart the Mac", "type": "Type the password",
+            "user": "You", "enter": "Enter Password", "lockscreen": "Lock Screen", "unlocked": "Unlocked",
+            "asleep": "Asleep. Wake the Mac to start a scan.",
+            "scanning": "Scanning", "frame": "Your face: frame {n} of 3", "blink": "Matched. Blink or turn your head a little.",
+            "typing": "Recognized, typing password", "no_face": "No face seen. Look at the camera.",
+            "other": "Not the enrolled face. Failed match {n} of 3.", "photo": "This looks like a photo or a screen. Failed match {n} of 3.",
+            "paused_fail": "Paused after 3 failed matches. Unlock once with the password to turn it back on.",
+            "paused_restart": "Paused because the Mac restarted. Unlock once with the password to turn it back on.",
+            "by_password": "Unlocked with the password. Face unlock is back on.",
+        },
+        "vi": {
+            "h": "Dùng thử", "intro": "Chọn ai đang ngồi trước máy, rồi đánh thức Mac. Đây là mô phỏng: trang này không bao giờ dùng camera của bạn.",
+            "who_h": "Trước camera", "who": {"you": "Bạn", "other": "Người khác", "photo": "Ảnh chụp của bạn", "nobody": "Không ai"},
+            "actions_h": "Thao tác", "wake": "Đánh thức Mac", "lock": "Khoá lại", "restart": "Khởi động lại", "type": "Gõ mật khẩu",
+            "user": "Bạn", "enter": "Nhập mật khẩu", "lockscreen": "Màn hình khoá", "unlocked": "Đã mở khóa",
+            "asleep": "Máy đang ngủ. Đánh thức Mac để bắt đầu quét.",
+            "scanning": "Đang quét", "frame": "Khuôn mặt của bạn: khung {n}/3", "blink": "Đã khớp. Hãy chớp mắt hoặc xoay nhẹ đầu.",
+            "typing": "Đã nhận ra, đang gõ mật khẩu", "no_face": "Không thấy mặt. Hãy nhìn vào camera.",
+            "other": "Không phải khuôn mặt đã đăng ký. Không khớp lần {n}/3.", "photo": "Trông như ảnh chụp hoặc màn hình. Không khớp lần {n}/3.",
+            "paused_fail": "Tạm dừng sau 3 lần không khớp. Mở khóa bằng mật khẩu một lần để bật lại.",
+            "paused_restart": "Tạm dừng vì máy vừa khởi động lại. Mở khóa bằng mật khẩu một lần để bật lại.",
+            "by_password": "Đã mở khóa bằng mật khẩu. Mở khóa bằng khuôn mặt đã bật lại.",
+        },
+    },
+}
+
+
 def rel(depth):
     return "../" * depth
 
@@ -246,9 +365,14 @@ def webp_size(name):
     raise ValueError(f"not a WebP: {name}")
 
 
-def picture(prefix, name, alt, cls="", lazy=True):
-    w, h = webp_size(name)
+def picture(prefix, name, alt, cls="", lazy=True, pair=True):
+    """One screenshot; when a `-light` capture sits beside it, the light theme shows that one instead."""
     extra = ' loading="lazy" decoding="async"' if lazy else ""
+    light = name.replace(".webp", "-light.webp")
+    if pair and (ROOT / "assets" / "img" / light).exists():
+        return (picture(prefix, light, alt, f"{cls} only-light".strip(), lazy, False)
+                + picture(prefix, name, alt, f"{cls} only-dark".strip(), lazy, False))
+    w, h = webp_size(name)
     klass = f' class="{cls}"' if cls else ""
     return f'<img{klass} src="{prefix}assets/img/{name}" alt="{alt}" width="{w}" height="{h}"{extra}>'
 
@@ -303,6 +427,7 @@ def page(lang, path, title, description, body, current=None, app=None):
     other = prefix + ("" if lang == "vi" else "vi/") + path
     other_lang = "en" if lang == "vi" else "vi"
     here = ' aria-current="page"'
+    extra_js = f'\n<script src="{prefix}assets/playground.js" defer></script>' if app else ""
     nav = "".join(f'<a href="{home}{a["slug"]}/"{here if current == a["slug"] else ""}>{a["name"]}</a>' for a in APPS)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -335,7 +460,7 @@ def page(lang, path, title, description, body, current=None, app=None):
 <span>{" · ".join(f'<a href="{GITHUB}/{a["repo"]}">{a["name"]}</a>' for a in APPS)} · <a href="{GITHUB}/cam-kit">CamKit</a></span>
 </div></footer>
 <script src="{prefix}assets/theme.js" defer></script>
-<script src="{prefix}assets/release.js" defer></script>
+<script src="{prefix}assets/release.js" defer></script>{extra_js}
 </body>
 </html>
 """
@@ -372,6 +497,16 @@ def home_page(lang):
     return page(lang, "", t["title_home"], t["desc_home"], body)
 
 
+def playground(lang, a):
+    """The interactive demo; assets/playground.js draws it from these strings."""
+    pg = PLAYGROUND[a["slug"]][lang]
+    data = json.dumps(pg, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<section id="try" class="pg-section" aria-labelledby="try-h"><h2 id="try-h">{pg["h"]}</h2>'
+            f'<p class="pg-intro">{pg["intro"]}</p>'
+            f'<div class="pg pg-{a["slug"]}" data-pg="{a["slug"]}"><noscript>JavaScript is needed for this demo.</noscript></div>'
+            f'<script type="application/json" id="pg-text">{data}</script></section>')
+
+
 def app_page(lang, a):
     t = UI[lang]
     prefix = rel(1 + (1 if lang == "vi" else 0))
@@ -406,6 +541,7 @@ def app_page(lang, a):
 {warn}
 </div>
 </section>
+{playground(lang, a)}
 {hero_shot}
 {shots}
 <section><h2>{t['features']}</h2><ul class="features">{features}</ul></section>
