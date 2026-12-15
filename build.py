@@ -32,7 +32,7 @@ UI = {
         "verify_cmd": "# must match the release notes",
         "footer": "Every app is free, open source and stays on your Mac.",
         "title_home": "Cam Group: small native apps for your Mac",
-        "desc_home": "CamLid, CamNotch and cam-face: free, open-source menu bar apps for Apple silicon Macs.",
+        "desc_home": "CamLid, CamNotch and CamFace: free, open-source menu bar apps for Apple silicon Macs.",
     },
     "vi": {
         "lang_name": "English", "home": "Trang chủ", "apps": "Ứng dụng", "download": "Tải về",
@@ -55,7 +55,7 @@ UI = {
         "verify_cmd": "# phải khớp với ghi chú phiên bản",
         "footer": "Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.",
         "title_home": "Cam Group: ứng dụng nhỏ, thuần macOS cho máy Mac",
-        "desc_home": "CamLid, CamNotch và cam-face: ứng dụng thanh menu miễn phí, mã nguồn mở cho Mac chip Apple.",
+        "desc_home": "CamLid, CamNotch và CamFace: ứng dụng thanh menu miễn phí, mã nguồn mở cho Mac chip Apple.",
     },
 }
 
@@ -188,7 +188,7 @@ APPS = [
         },
     },
     {
-        "slug": "cam-face", "name": "cam-face", "repo": "cam-face", "icon": "camface", "zip": "CamFace", "app": "CamFace.app",
+        "slug": "camface", "name": "CamFace", "repo": "cam-face", "icon": "camface", "zip": "CamFace", "app": "CamFace.app",
         "min": "macOS 15",
         "tagline": {"en": "Look at your Mac. It unlocks.", "vi": "Nhìn vào Mac. Máy tự mở khoá."},
         "summary": {"en": "Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.",

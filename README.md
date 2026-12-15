@@ -1,7 +1,7 @@
 # Cam Group site
 
 The website of the Cam apps ([CamLid](https://github.com/vdqvinh2004/cam-lid),
-[CamNotch](https://github.com/vdqvinh2004/cam-notch), [cam-face](https://github.com/vdqvinh2004/cam-face)), in English
+[CamNotch](https://github.com/vdqvinh2004/cam-notch), [CamFace](https://github.com/vdqvinh2004/cam-face)), in English
 and Tiếng Việt, served by GitHub Pages: https://vdqvinh2004.github.io/cam-site/
 
 - `build.py` holds all text and writes the pages (`index.html`, `<app>/index.html`, and the same under `vi/`).
