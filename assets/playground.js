@@ -22,12 +22,26 @@
     return node;
   }
   const icon = (paths, cls = "pg-ico") => h("svg", { class: cls, viewBox: "0 0 24 24", "aria-hidden": "true", html: paths });
-  // Replaces a container's children and gives focus back to the control with the same data-key.
-  function swap(container, ...kids) {
-    const key = container.contains(document.activeElement) ? document.activeElement.dataset.key : null;
-    container.replaceChildren(...kids.flat(Infinity).filter(Boolean));
-    if (key) container.querySelector(`[data-key="${key}"]`)?.focus();
+  // Updates a container to match freshly built children, reusing the nodes already there (same position, tag and
+  // data-key). Focus stays where it was and running animations keep going; a node's listeners are the ones it was
+  // built with, so a listener must not depend on values that change for the same data-key.
+  function morph(from, to) {
+    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
+    for (const a of to.attributes) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
+    patch(from, [...to.childNodes]);
   }
+  function patch(parent, kids) {
+    const old = [...parent.childNodes];
+    kids.forEach((k, i) => {
+      const o = old[i];
+      const same = o && o.nodeName === k.nodeName && (o.dataset?.key ?? null) === (k.dataset?.key ?? null);
+      if (!same) { if (o) parent.replaceChild(k, o); else parent.appendChild(k); }
+      else if (k.nodeType === Node.TEXT_NODE) { if (o.nodeValue !== k.nodeValue) o.nodeValue = k.nodeValue; }
+      else morph(o, k);
+    });
+    for (const o of old.slice(kids.length)) o.remove();
+  }
+  const swap = (container, ...kids) => patch(container, kids.flat(Infinity).filter(Boolean));
   const chip = (key, label, pressed, onclick) =>
     h("button", { type: "button", class: "pg-chip", "data-key": key, "aria-pressed": pressed == null ? null : String(pressed), onclick }, label);
   const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
@@ -157,8 +171,7 @@
       }
       function render() {
         const list = active();
-        actButtons.replaceChildren(...ORDER.map((k) => chip(`a-${k}`, T.acts[k], on.has(k), () => toggle(k))));
-        const focusKey = root.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+        swap(actButtons, ORDER.map((k) => chip(`a-${k}`, T.acts[k], on.has(k), () => toggle(k))));
         // Pages when open: music, the live list (call, recording, download), the event.
         const live = list.filter((k) => ["call", "recording", "download"].includes(k));
         const pages = [on.has("music") && musicPage, live.length && (() => livePage(live)), on.has("event") && eventPage].filter(Boolean);
@@ -175,15 +188,14 @@
           body = [h("span", { class: "pg-side" }, lead), h("span", { class: "pg-gap" }), h("span", { class: "pg-side end" }, trail)];
         }
         island.className = `pg-island ${face}`;
-        island.replaceChildren(
+        swap(island,
           h("button", { type: "button", class: "pg-island-toggle", "data-key": "island", "aria-expanded": String(expanded), "aria-label": expanded ? T.close : T.toggle,
             onclick: () => { if (!(expanded && Date.now() - openedAt < 600)) setExpanded(!expanded); } }),
           h("div", { class: "pg-island-body" }, body));
-        if (focusKey) root.querySelector(`[data-key="${focusKey}"]`)?.focus();
         // The bubble holds the next activity while the island is closed; +N counts the rest.
         const second = !expanded && !notice ? list[1] : null;
         bubble.className = `pg-bubble${second ? " show" : ""}`;
-        bubble.replaceChildren(second ? h("span", { class: "pg-bubble-in" },
+        swap(bubble, second ? h("span", { class: "pg-bubble-in" },
           second === "music" ? h("span", { class: "pg-art" }) : icon({ call: ICONS.video, recording: ICONS.rec, download: ICONS.down, event: ICONS.dot }[second]),
           list.length > 2 ? h("b", null, `+${list.length - 2}`) : null) : "");
       }
@@ -211,7 +223,8 @@
       const GRACE = 12000; // the 2-minute Sleep when done, counted 10x faster
 
       const screen = h("div", { class: "pg-screen" });
-      const mac = h("div", { class: "pg-mac", role: "img" }, h("div", { class: "pg-lid" }, screen), h("div", { class: "pg-base" }));
+      const mac = h("div", { class: "pg-mac", role: "img" },
+        h("div", { class: "pg-lid" }, h("div", { class: "pg-lid-front" }, screen), h("div", { class: "pg-lid-back" })), h("div", { class: "pg-base" }));
       const verdict = h("p", { class: "pg-verdict", "aria-live": "polite" });
       const dash = h("div", { class: "pg-dash", role: "group", "aria-label": T.dashboard });
       const controls = h("div", { class: "pg-chips" });
@@ -331,7 +344,7 @@
         const time = new Date().toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/i, "");
         const date = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
         lock.className = `pg-lock ${s.phase}`;
-        lock.replaceChildren(
+        swap(lock,
           h("div", { class: "pg-lock-top" }, h("small", null, date), h("b", { class: "pg-lock-time" }, time)),
           s.phase === "unlocked"
             ? h("div", { class: "pg-desktop" }, icon(ICONS.face, "pg-ico big"), h("b", null, T.unlocked))
