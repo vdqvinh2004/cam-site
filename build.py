@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Writes the Cam Group site: a home page and one page per app, in English and Vietnamese (under vi/).
+
+All text lives here; the HTML files are generated and committed, so GitHub Pages serves them as they are.
+Run: python3 build.py   (standard library only)
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+GITHUB = "https://github.com/vdqvinh2004"
+
+# Text that appears on every page, per language.
+UI = {
+    "en": {
+        "lang_name": "Tiếng Việt", "home": "Home", "apps": "Apps", "download": "Download",
+        "learn": "Learn more", "github": "GitHub", "source": "Source on GitHub", "all_releases": "All releases",
+        "free": "Free and open source (MIT)", "needs": "Needs {min} or later on Apple silicon",
+        "features": "What it does", "install": "Install", "privacy": "Privacy", "quick": "First steps",
+        "install_intro": "{name} has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; "
+                         "later versions install from Settings › Updates.",
+        "steps": [
+            "Click <b>Download</b> above to get <code>{zip}-&lt;version&gt;-macos-arm64.zip</code>.",
+            "Open the zip and drag <b>{app}</b> into <b>Applications</b>.",
+            "Open {name}. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.",
+            "Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to "
+            "{name}. Confirm with your password, and {name} opens.",
+        ],
+        "terminal": "Or clear the block in Terminal",
+        "verify": "Check the download first",
+        "verify_text": "Every release's notes list the zip's SHA-256. All Cam apps are signed with the Cam Group "
+                       "certificate, named <i>CamLid Release Signing</i>.",
+        "verify_cmd": "# must match the release notes",
+        "footer": "Every app is free, open source and stays on your Mac.",
+        "title_home": "Cam Group: small native apps for your Mac",
+        "desc_home": "CamLid, CamNotch and cam-face: free, open-source menu bar apps for Apple silicon Macs.",
+    },
+    "vi": {
+        "lang_name": "English", "home": "Trang chủ", "apps": "Ứng dụng", "download": "Tải về",
+        "learn": "Xem chi tiết", "github": "GitHub", "source": "Mã nguồn trên GitHub", "all_releases": "Mọi phiên bản",
+        "free": "Miễn phí, mã nguồn mở (MIT)", "needs": "Cần {min} trở lên, chip Apple",
+        "features": "Tính năng", "install": "Cài đặt", "privacy": "Quyền riêng tư", "quick": "Bắt đầu",
+        "install_intro": "{name} không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước "
+                         "này một lần; các bản sau cài ngay trong Settings › Updates.",
+        "steps": [
+            "Bấm <b>Tải về</b> ở trên để lấy <code>{zip}-&lt;version&gt;-macos-arm64.zip</code>.",
+            "Mở file zip và kéo <b>{app}</b> vào <b>Applications</b>.",
+            "Mở {name}. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.",
+            "Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh {name} "
+            "và nhập mật khẩu máy. {name} sẽ mở.",
+        ],
+        "terminal": "Hoặc gỡ chặn bằng Terminal",
+        "verify": "Kiểm tra file tải về trước khi mở",
+        "verify_text": "Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của "
+                       "Cam Group, tên <i>CamLid Release Signing</i>.",
+        "verify_cmd": "# phải khớp với ghi chú phiên bản",
+        "footer": "Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.",
+        "title_home": "Cam Group: ứng dụng nhỏ, thuần macOS cho máy Mac",
+        "desc_home": "CamLid, CamNotch và cam-face: ứng dụng thanh menu miễn phí, mã nguồn mở cho Mac chip Apple.",
+    },
+}
+
+HOME = {
+    "en": {
+        "eyebrow": "Cam Group",
+        "h1": 'Small Mac apps that do <span class="gradient-text">one thing well</span>.',
+        "lead": "Native menu bar apps for Apple silicon Macs. Free, open source, and private: everything stays on your Mac.",
+        "cta": "See the apps",
+        "why": "Why Cam apps",
+        "tiles": [
+            ("Native macOS", "SwiftUI and AppKit, system fonts and colours, Light and Dark. They follow the macOS conventions instead of a web look."),
+            ("Private by design", "No accounts, no analytics. The only network call most apps make is the update check to GitHub."),
+            ("One family", "Every app is built on CamKit, a shared kit for Settings, menus, language and updates, so they look and behave alike."),
+            ("Safe updates", "Updates come from GitHub releases and install only when the checksum, the signature and the version all match."),
+        ],
+        "install_h": "About installing",
+        "install_p": "Cam apps are signed with the Cam Group's own certificate, not an Apple Developer ID, so macOS asks you "
+                     "to approve the first launch once. Each app page shows the four steps.",
+    },
+    "vi": {
+        "eyebrow": "Cam Group",
+        "h1": 'Ứng dụng Mac nhỏ, <span class="gradient-text">làm tốt một việc</span>.',
+        "lead": "Ứng dụng thanh menu thuần macOS cho Mac chip Apple. Miễn phí, mã nguồn mở và riêng tư: mọi thứ ở lại trên máy bạn.",
+        "cta": "Xem các ứng dụng",
+        "why": "Vì sao chọn app Cam",
+        "tiles": [
+            ("Thuần macOS", "SwiftUI và AppKit, font và màu của hệ thống, Light và Dark. Theo đúng quy ước của macOS, không mang dáng web."),
+            ("Riêng tư từ đầu", "Không tài khoản, không thu thập dữ liệu. Hầu hết app chỉ kết nối mạng để kiểm tra bản cập nhật trên GitHub."),
+            ("Một gia đình", "Mọi app dùng chung CamKit cho Settings, menu, ngôn ngữ và cập nhật, nên trông và dùng giống nhau."),
+            ("Cập nhật an toàn", "Bản cập nhật lấy từ GitHub và chỉ được cài khi checksum, chữ ký và phiên bản đều khớp."),
+        ],
+        "install_h": "Về việc cài đặt",
+        "install_p": "App Cam được ký bằng chứng chỉ riêng của Cam Group, không phải Apple Developer ID, nên macOS hỏi bạn "
+                     "duyệt lần mở đầu tiên. Trang của mỗi app có đủ 4 bước.",
+    },
+}
+
+APPS = [
+    {
+        "slug": "camlid", "name": "CamLid", "repo": "cam-lid", "icon": "camlid", "zip": "CamLid", "app": "CamLid.app",
+        "min": "macOS 14",
+        "tagline": {"en": "Close the lid. Your AI agents keep working.",
+                    "vi": "Gập máy lại. Agent AI vẫn tiếp tục làm việc."},
+        "summary": {"en": "Keeps your Mac awake, even with the lid closed, while AI coding agents work, and lets it sleep when they finish.",
+                    "vi": "Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc."},
+        "shots": [
+            ("camlid-dashboard.png", {"en": "CamLid Dashboard: an Auto session keeps the Mac awake while Orca works",
+                                      "vi": "Dashboard CamLid: phiên Auto giữ Mac thức trong lúc Orca làm việc"},
+             {"en": "Auto keeps the Mac awake while a chosen agent works.", "vi": "Auto giữ máy thức khi agent bạn chọn đang làm việc."}),
+            ("camlid-agents.png", {"en": "Settings › Agents: agents and music sources that may delay sleep",
+                                   "vi": "Settings › Agents: các agent và nguồn nhạc được phép hoãn giấc ngủ"},
+             {"en": "Pick the agents that may keep it awake: 30+ terminal agents, editors and local models.",
+              "vi": "Chọn agent được phép giữ máy thức: hơn 30 agent terminal, editor và model chạy local."}),
+        ],
+        "features": {
+            "en": [
+                ("Sees your agents", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama and 30 more. No hooks or plugins: CamLid only watches."),
+                ("Auto and Timed", "Auto stays awake while a chosen agent works, then sleeps. Timed stays awake for a set time."),
+                ("Closed lid", "A small root helper keeps the Mac awake with the lid closed and restores the sleep setting if CamLid quits or crashes."),
+                ("Safety stops", "Low battery, heat, an unplugged charger or a time limit ends the session, and the menu says why."),
+                ("Notifications", "When work finishes or a stop is near, also to your phone through ntfy or Telegram (opt-in)."),
+                ("For scripts", "The camlid command line, Shortcuts actions, camlid:// links and the ⌃⌥⌘K shortcut."),
+            ],
+            "vi": [
+                ("Nhận ra agent", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. Không cài hook hay plugin: CamLid chỉ quan sát."),
+                ("Auto và Timed", "Auto giữ máy thức khi agent bạn chọn đang chạy, xong thì cho ngủ. Timed giữ máy thức trong thời gian bạn đặt."),
+                ("Gập máy vẫn chạy", "Một helper nhỏ chạy quyền root giữ máy thức khi gập, và trả lại cài đặt ngủ nếu CamLid thoát hay bị lỗi."),
+                ("Tự dừng an toàn", "Pin yếu, máy nóng, rút sạc hoặc hết giờ sẽ kết thúc phiên, và menu cho biết lý do."),
+                ("Thông báo", "Khi agent xong việc hoặc sắp phải dừng, gửi cả tới điện thoại qua ntfy hoặc Telegram (tuỳ chọn)."),
+                ("Cho script", "Lệnh camlid, Shortcuts, link camlid:// và phím tắt ⌃⌥⌘K."),
+            ],
+        },
+        "warn": {"en": ("Tested on one Mac", "Closed lid is qualified on a Mac17,3 with macOS 26A434. On other Macs it stays off until you choose "
+                        "<i>Allow on this untested Mac</i> in Settings › Closed Lid."),
+                 "vi": ("Mới thử trên một máy", "Chế độ gập máy đã kiểm chứng trên Mac17,3 với macOS 26A434. Ở máy khác, nó tắt cho tới khi "
+                        "bạn chọn <i>Allow on this untested Mac</i> trong Settings › Closed Lid.")},
+        "quick": {
+            "en": ["Click the CamLid icon in the menu bar.", "Settings › Closed Lid: <b>Install helper…</b>, then turn on <b>Keep awake with the lid closed</b>.",
+                   "Settings › Agents: pick the agents that may keep the Mac awake.", "In the Dashboard, click <b>Auto</b> or <b>Timed</b>."],
+            "vi": ["Bấm icon CamLid trên thanh menu.", "Settings › Closed Lid: bấm <b>Install helper…</b>, rồi bật <b>Keep awake with the lid closed</b>.",
+                   "Settings › Agents: chọn agent được phép giữ máy thức.", "Trong Dashboard, bấm <b>Auto</b> hoặc <b>Timed</b>."],
+        },
+        "privacy": {
+            "en": "History stays on the Mac and never holds prompts, code or transcripts. The only network use is the update check, and phone alerts if you turn them on.",
+            "vi": "Lịch sử ở lại trên máy và không bao giờ lưu prompt, code hay transcript. Kết nối mạng chỉ để kiểm tra cập nhật, và gửi thông báo tới điện thoại nếu bạn bật.",
+        },
+    },
+    {
+        "slug": "camnotch", "name": "CamNotch", "repo": "cam-notch", "icon": "camnotch", "zip": "CamNotch", "app": "CamNotch.app",
+        "min": "macOS 15",
+        "tagline": {"en": "Your MacBook notch, alive.", "vi": "Phần notch của MacBook, sống động."},
+        "summary": {"en": "Turns the notch into a Dynamic Island: live activities beside the camera, a bubble for the next one, and system notices.",
+                    "vi": "Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống."},
+        "hero_shot": ("camnotch-island.png", {"en": "The island shows a FaceTime call; a bubble beside it shows a screen recording, +1 more",
+                                              "vi": "Island hiện cuộc gọi FaceTime; bubble bên cạnh hiện đang ghi màn hình, +1 hoạt động nữa"}),
+        "shots": [
+            ("camnotch-live.png", {"en": "The Live page: a call, a screen recording and a download at 62%",
+                                   "vi": "Trang Live: cuộc gọi, ghi màn hình và file đang tải 62%"},
+             {"en": "Live: calls, recording and transfers together.", "vi": "Live: cuộc gọi, ghi màn hình và file đang tải cùng lúc."}),
+            ("camnotch-calendar.png", {"en": "The calendar page: the current meeting with 20 min left",
+                                       "vi": "Trang lịch: cuộc họp đang diễn ra, còn 20 phút"},
+             {"en": "The event under way, with the time left.", "vi": "Sự kiện đang diễn ra và thời gian còn lại."}),
+            ("camnotch-notice.png", {"en": "A notice: AirPods Pro connected, battery 76%", "vi": "Thông báo: AirPods Pro đã kết nối, pin 76%"},
+             {"en": "Device notices with their battery.", "vi": "Thông báo thiết bị kèm mức pin."}),
+        ],
+        "features": {
+            "en": [
+                ("Live activities", "A track with its waveform, the next event, a call or screen recording with its timer, the app using the mic or camera, downloads and AirDrop."),
+                ("A bubble for the next one", "A second activity waits in a bubble beside the island, with +N when more are running."),
+                ("Hover to open", "Now Playing with controls, the live event with Join for meetings, a Live page, the File Tray and weather."),
+                ("System notices", "Volume, brightness, audio output, Bluetooth devices and batteries, Mac battery and Focus."),
+                ("Lock Screen widgets", "Player, batteries, Focus, weather and the next event below the clock (optional)."),
+                ("English and Tiếng Việt", "Follows your Mac's language, or pick one in Settings."),
+            ],
+            "vi": [
+                ("Live activity", "Bài hát với sóng âm, sự kiện sắp tới, cuộc gọi hay ghi màn hình kèm đồng hồ, app đang dùng mic hoặc camera, file tải về và AirDrop."),
+                ("Bubble cho hoạt động kế tiếp", "Hoạt động thứ hai nằm trong bubble cạnh island, kèm +N khi còn nhiều hơn."),
+                ("Rê chuột để mở", "Now Playing có nút điều khiển, sự kiện đang diễn ra có nút Join, trang Live, File Tray và thời tiết."),
+                ("Thông báo hệ thống", "Âm lượng, độ sáng, đầu ra âm thanh, thiết bị Bluetooth và pin, pin Mac và Focus."),
+                ("Widget màn hình khoá", "Trình phát, pin, Focus, thời tiết và sự kiện tới dưới đồng hồ (tuỳ chọn)."),
+                ("English và Tiếng Việt", "Theo ngôn ngữ của máy, hoặc chọn trong Settings."),
+            ],
+        },
+        "warn": None,
+        "quick": None,
+        "privacy": {
+            "en": "Nothing leaves the Mac except the update check and, with Weather on, your location rounded to about 1 km, sent to Open-Meteo. Calendar notices carry counts, not event names.",
+            "vi": "Không có gì rời khỏi máy, trừ việc kiểm tra cập nhật và, khi bật Thời tiết, vị trí làm tròn khoảng 1 km gửi tới Open-Meteo. Thông báo lịch chỉ có số lượng, không có tên sự kiện.",
+        },
+    },
+    {
+        "slug": "cam-face", "name": "cam-face", "repo": "cam-face", "icon": "camface", "zip": "CamFace", "app": "CamFace.app",
+        "min": "macOS 15",
+        "tagline": {"en": "Look at your Mac. It unlocks.", "vi": "Nhìn vào Mac. Máy tự mở khoá."},
+        "summary": {"en": "Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.",
+                    "vi": "Mở khoá Mac của bạn bằng khuôn mặt qua camera có sẵn, giống Face ID trên iPhone. Mọi thứ ở lại trên máy."},
+        "shots": [],
+        "features": {
+            "en": [
+                ("Face ID-style enrollment", "Look straight, then turn your head until the ring is full. Face samples go to your login Keychain; no images are kept."),
+                ("Unlock on wake", "Open the lid or wake the display and the scan starts. A match needs your face on 3 frames and a blink or small head turn."),
+                ("Careful typing", "The password goes only to the Lock Screen, never to the app in front, and only while the same session is locked."),
+                ("Safety pause", "After 3 failed scans, a restart or a wrong password, face unlock waits until you unlock once with your password."),
+            ],
+            "vi": [
+                ("Đăng ký như Face ID", "Nhìn thẳng, rồi xoay đầu tới khi vòng tròn đầy. Mẫu khuôn mặt lưu trong Keychain; không giữ ảnh nào."),
+                ("Mở khoá khi thức dậy", "Mở nắp hoặc đánh thức màn hình là bắt đầu quét. Cần khuôn mặt bạn trong 3 khung hình và một cái chớp mắt hoặc xoay đầu nhẹ."),
+                ("Gõ mật khẩu cẩn thận", "Mật khẩu chỉ gửi tới màn hình khoá, không bao giờ tới app đang mở, và chỉ khi đúng phiên đó còn khoá."),
+                ("Tạm dừng an toàn", "Sau 3 lần quét hỏng, khởi động lại hoặc sai mật khẩu, face unlock chờ tới khi bạn mở bằng mật khẩu một lần."),
+            ],
+        },
+        "warn": {"en": ("Not Face ID", 'A normal camera has no depth sensor: a photo or an obvious phone screen is blocked, but a video or a mask can get through. '
+                        'Read <a href="https://github.com/vdqvinh2004/cam-face/blob/main/SECURITY.md">SECURITY.md</a> first and use it only on your own Mac.'),
+                 "vi": ("Không phải Face ID", 'Camera thường không có cảm biến độ sâu: ảnh chụp hay màn hình điện thoại bị chặn, nhưng video hoặc mặt nạ có thể lọt qua. '
+                        'Đọc <a href="https://github.com/vdqvinh2004/cam-face/blob/main/SECURITY.md">SECURITY.md</a> trước và chỉ dùng trên máy của bạn.')},
+        "quick": {
+            "en": ["Allow the <b>camera</b> and <b>Accessibility</b> (to type the password).", "The face model downloads on first launch. Then <b>Enroll Face</b>.",
+                   "Settings › Password: type your Mac password and click <b>Check and Save</b>.", "Turn on <b>Unlock with your face</b>, then <b>Lock Screen to Try</b>."],
+            "vi": ["Cho phép <b>camera</b> và <b>Accessibility</b> (để gõ mật khẩu).", "Model khuôn mặt tự tải ở lần mở đầu. Sau đó bấm <b>Enroll Face</b>.",
+                   "Settings › Password: nhập mật khẩu máy và bấm <b>Check and Save</b>.", "Bật <b>Unlock with your face</b>, rồi bấm <b>Lock Screen to Try</b>."],
+        },
+        "privacy": {
+            "en": "No images are stored. Face samples and the password live in your login Keychain. Network use: update checks and the one-time model download, all to github.com.",
+            "vi": "Không lưu ảnh. Mẫu khuôn mặt và mật khẩu nằm trong Keychain. Kết nối mạng: kiểm tra cập nhật và tải model một lần, đều tới github.com.",
+        },
+    },
+]
+
+
+def rel(depth):
+    return "../" * depth
+
+
+def icon(app, prefix, size, cls="icon"):
+    base = f"{prefix}assets/img/{app['icon']}-icon"
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}-dark.png">'
+            f'<img class="{cls}" src="{base}-light.png" alt="{app["name"]} icon" width="{size}" height="{size}"></picture>')
+
+
+def download_button(app, lang, cls="btn primary"):
+    t = UI[lang]
+    return (f'<a class="{cls}" data-repo="vdqvinh2004/{app["repo"]}" href="{GITHUB}/{app["repo"]}/releases/latest">'
+            f'{t["download"]} <small data-version></small></a>')
+
+
+def page(lang, path, title, description, body, current=None):
+    """path: the page's folder relative to the language root ('' or 'camlid/')."""
+    t = UI[lang]
+    depth = path.count("/") + (1 if lang == "vi" else 0)
+    prefix = rel(depth)
+    home = prefix + ("vi/" if lang == "vi" else "")
+    other = prefix + ("" if lang == "vi" else "vi/") + path
+    here = ' aria-current="page"'
+    nav = "".join(f'<a href="{home}{a["slug"]}/"{here if current == a["slug"] else ""}>{a["name"]}</a>' for a in APPS)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<link rel="icon" href="{prefix}assets/img/camlid-icon-light.png">
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="alternate" hreflang="{'en' if lang == 'vi' else 'vi'}" href="{other}">
+</head>
+<body>
+<a class="skip" href="#main">{'Skip to content' if lang == 'en' else 'Tới nội dung'}</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="{home}"><span class="dot" aria-hidden="true"></span>Cam Group</a>
+<nav aria-label="{t['apps']}">{nav}<a href="{GITHUB}">{t['github']}</a><a class="lang" href="{other}" hreflang="{'en' if lang == 'vi' else 'vi'}">{t['lang_name']}</a></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="site"><div class="wrap">
+<span>© 2026 Cam Group · {t['footer']}</span>
+<span>{" · ".join(f'<a href="{GITHUB}/{a["repo"]}">{a["name"]}</a>' for a in APPS)} · <a href="{GITHUB}/cam-kit">CamKit</a></span>
+</div></footer>
+<script src="{prefix}assets/release.js" defer></script>
+</body>
+</html>
+"""
+
+
+def home_page(lang):
+    t, h = UI[lang], HOME[lang]
+    prefix = rel(1 if lang == "vi" else 0)
+    home = prefix + ("vi/" if lang == "vi" else "")
+    cards = "".join(f"""
+<article class="card">
+{icon(a, prefix, 76)}
+<h3>{a['name']}</h3>
+<p class="tagline">{a['tagline'][lang]}</p>
+<p>{a['summary'][lang]}</p>
+<div class="actions"><a class="btn ghost" href="{home}{a['slug']}/">{t['learn']}</a>{download_button(a, lang)}</div>
+</article>""" for a in APPS)
+    tiles = "".join(f'<div class="tile"><h3>{x}</h3><p>{y}</p></div>' for x, y in h["tiles"])
+    body = f"""<div class="wrap">
+<section class="hero">
+<p class="eyebrow">{h['eyebrow']}</p>
+<h1>{h['h1']}</h1>
+<p class="lead">{h['lead']}</p>
+<div class="actions"><a class="btn primary" href="#apps">{h['cta']}</a><a class="btn ghost" href="{GITHUB}">{t['github']}</a></div>
+</section>
+<section id="apps" aria-label="{t['apps']}"><div class="cards">{cards}</div></section>
+<section><h2>{h['why']}</h2><div class="grid">{tiles}</div></section>
+<section><h2>{h['install_h']}</h2><p>{h['install_p']}</p></section>
+</div>"""
+    return page(lang, "", t["title_home"], t["desc_home"], body)
+
+
+def app_page(lang, a):
+    t = UI[lang]
+    prefix = rel(1 + (1 if lang == "vi" else 0))
+    fmt = {"name": a["name"], "app": a["app"], "zip": a["zip"], "min": a["min"]}
+    hero_shot = ""
+    if a.get("hero_shot"):
+        img, alt = a["hero_shot"]
+        hero_shot = f'<figure class="shots" style="margin:10px 0 0"><img src="{prefix}assets/img/{img}" alt="{alt[lang]}" width="1520"></figure>'
+    shots = ""
+    if a["shots"]:
+        figures = "".join(f'<figure><img src="{prefix}assets/img/{img}" alt="{alt[lang]}" loading="lazy"><figcaption>{cap[lang]}</figcaption></figure>'
+                          for img, alt, cap in a["shots"])
+        shots = f'<section><div class="shots two">{figures}</div></section>'
+    warn = ""
+    if a["warn"]:
+        head, text = a["warn"][lang]
+        warn = f'<div class="warn" role="note"><strong>{head}</strong>{text}</div>'
+    features = "".join(f"<li><b>{x}.</b> {y}</li>" for x, y in a["features"][lang])
+    steps = "".join(f"<li>{s.format(**fmt)}</li>" for s in t["steps"])
+    quick = ""
+    if a["quick"]:
+        quick = f'<h3>{t["quick"]}</h3><ol class="steps">{"".join(f"<li>{s}</li>" for s in a["quick"][lang])}</ol>'
+    body = f"""<div class="wrap">
+<section class="app-hero">
+{icon(a, prefix, 150)}
+<div>
+<h1>{a['name']}</h1>
+<p class="tagline">{a['tagline'][lang]}</p>
+<p>{a['summary'][lang]}</p>
+<div class="actions">{download_button(a, lang)}<a class="btn ghost" href="{GITHUB}/{a['repo']}">{t['source']}</a></div>
+<div class="facts"><span>{t['needs'].format(**fmt)}</span><span>{t['free']}</span><a href="{GITHUB}/{a['repo']}/releases">{t['all_releases']}</a></div>
+{warn}
+</div>
+</section>
+{hero_shot}
+{shots}
+<section><h2>{t['features']}</h2><ul class="features">{features}</ul></section>
+<section id="install"><h2>{t['install']}</h2>
+<p>{t['install_intro'].format(**fmt)}</p>
+<ol class="steps">{steps}</ol>
+<details><summary>{t['terminal']}</summary><pre><code>xattr -dr com.apple.quarantine /Applications/{a['app']}</code></pre></details>
+<details><summary>{t['verify']}</summary><p>{t['verify_text']}</p>
+<pre><code>shasum -a 256 ~/Downloads/{a['zip']}-*-macos-arm64.zip   {t['verify_cmd']}
+codesign -dv --verbose=2 /Applications/{a['app']} 2&gt;&amp;1 | grep Authority</code></pre></details>
+{quick}
+</section>
+<section><h2>{t['privacy']}</h2><p>{a['privacy'][lang]}</p></section>
+</div>"""
+    title = f"{a['name']}: {a['tagline'][lang]}"
+    return page(lang, f"{a['slug']}/", title, a["summary"][lang], body, current=a["slug"])
+
+
+def main():
+    for lang in ("en", "vi"):
+        base = ROOT / ("vi" if lang == "vi" else "")
+        base.mkdir(exist_ok=True)
+        (base / "index.html").write_text(home_page(lang), encoding="utf-8")
+        for a in APPS:
+            (base / a["slug"]).mkdir(exist_ok=True)
+            (base / a["slug"] / "index.html").write_text(app_page(lang, a), encoding="utf-8")
+    print("built", ", ".join(str(p.relative_to(ROOT)) for p in sorted(ROOT.rglob("index.html"))))
+
+
+if __name__ == "__main__":
+    main()

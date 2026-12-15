@@ -1,0 +1,94 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "Cam Group" [ref=f3e5] [cursor=pointer]:
+        - /url: ../
+      - navigation "Apps" [ref=f3e7]:
+        - link "CamLid" [ref=f3e8] [cursor=pointer]:
+          - /url: ../camlid/
+        - link "CamNotch" [ref=f3e9] [cursor=pointer]:
+          - /url: ../camnotch/
+        - link "cam-face" [ref=f3e10] [cursor=pointer]:
+          - /url: ../cam-face/
+        - link "GitHub" [ref=f3e11] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004
+        - link "Tiếng Việt" [ref=f3e12] [cursor=pointer]:
+          - /url: ../vi/camlid/
+  - main [ref=f3e13]:
+    - generic [ref=f3e14]:
+      - generic [ref=f3e15]:
+        - img "CamLid icon" [ref=f3e17]
+        - generic [ref=f3e18]:
+          - heading "CamLid" [level=1] [ref=f3e19]
+          - paragraph [ref=f3e20]: Close the lid. Your AI agents keep working.
+          - paragraph [ref=f3e21]: Keeps your Mac awake, even with the lid closed, while AI coding agents work, and lets it sleep when they finish.
+          - generic [ref=f3e22]:
+            - link "Download 1.1.0" [ref=f3e23] [cursor=pointer]:
+              - /url: https://github.com/vdqvinh2004/cam-lid/releases/download/v1.1.0/CamLid-1.1.0-macos-arm64.zip
+              - text: Download
+              - generic [ref=f3e24]: 1.1.0
+            - link "Source on GitHub" [ref=f3e25] [cursor=pointer]:
+              - /url: https://github.com/vdqvinh2004/cam-lid
+          - generic [ref=f3e26]:
+            - generic [ref=f3e27]: Needs macOS 14 or later on Apple silicon
+            - generic [ref=f3e28]: Free and open source (MIT)
+            - link "All releases" [ref=f3e29] [cursor=pointer]:
+              - /url: https://github.com/vdqvinh2004/cam-lid/releases
+          - note [ref=f3e30]:
+            - strong [ref=f3e31]: Tested on one Mac
+            - text: Closed lid is qualified on a Mac17,3 with macOS 26A434. On other Macs it stays off until you choose Allow on this untested Mac in Settings › Closed Lid.
+      - generic [ref=f3e33]:
+        - figure "Auto keeps the Mac awake while a chosen agent works." [ref=f3e34]:
+          - 'img "CamLid Dashboard: an Auto session keeps the Mac awake while Orca works" [ref=f3e35]'
+        - 'figure "Pick the agents that may keep it awake: 30+ terminal agents, editors and local models." [ref=f3e37]':
+          - 'img "Settings › Agents: agents and music sources that may delay sleep" [ref=f3e38]'
+      - generic [ref=f3e40]:
+        - heading "What it does" [level=2] [ref=f3e41]
+        - list [ref=f3e42]:
+          - listitem [ref=f3e43]: "Sees your agents. Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama and 30 more. No hooks or plugins: CamLid only watches."
+          - listitem [ref=f3e44]: Auto and Timed. Auto stays awake while a chosen agent works, then sleeps. Timed stays awake for a set time.
+          - listitem [ref=f3e45]: Closed lid. A small root helper keeps the Mac awake with the lid closed and restores the sleep setting if CamLid quits or crashes.
+          - listitem [ref=f3e46]: Safety stops. Low battery, heat, an unplugged charger or a time limit ends the session, and the menu says why.
+          - listitem [ref=f3e47]: Notifications. When work finishes or a stop is near, also to your phone through ntfy or Telegram (opt-in).
+          - listitem [ref=f3e48]: For scripts. The camlid command line, Shortcuts actions, camlid:// links and the ⌃⌥⌘K shortcut.
+      - generic [ref=f3e49]:
+        - heading "Install" [level=2] [ref=f3e50]
+        - paragraph [ref=f3e51]: CamLid has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; later versions install from Settings › Updates.
+        - list [ref=f3e52]:
+          - listitem [ref=f3e53]:
+            - text: Click Download above to get
+            - code [ref=f3e54]: CamLid-<version>-macos-arm64.zip
+            - text: .
+          - listitem [ref=f3e55]: Open the zip and drag CamLid.app into Applications.
+          - listitem [ref=f3e56]: "Open CamLid. macOS says it cannot verify the app: click Done, not Move to Trash."
+          - listitem [ref=f3e57]: Open System Settings › Privacy & Security, scroll down and click Open Anyway next to CamLid. Confirm with your password, and CamLid opens.
+        - group [ref=f3e58]:
+          - generic "Or clear the block in Terminal" [ref=f3e59] [cursor=pointer]
+        - group [ref=f3e60]:
+          - generic "Check the download first" [ref=f3e61] [cursor=pointer]
+        - heading "First steps" [level=3] [ref=f3e62]
+        - list [ref=f3e63]:
+          - listitem [ref=f3e64]: Click the CamLid icon in the menu bar.
+          - listitem [ref=f3e65]: "Settings › Closed Lid: Install helper…, then turn on Keep awake with the lid closed."
+          - listitem [ref=f3e66]: "Settings › Agents: pick the agents that may keep the Mac awake."
+          - listitem [ref=f3e67]: In the Dashboard, click Auto or Timed.
+      - generic [ref=f3e68]:
+        - heading "Privacy" [level=2] [ref=f3e69]
+        - paragraph [ref=f3e70]: History stays on the Mac and never holds prompts, code or transcripts. The only network use is the update check, and phone alerts if you turn them on.
+  - contentinfo [ref=f3e71]:
+    - generic [ref=f3e72]:
+      - generic [ref=f3e73]: © 2026 Cam Group · Every app is free, open source and stays on your Mac.
+      - generic [ref=f3e74]:
+        - link "CamLid" [ref=f3e75] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-lid
+        - text: ·
+        - link "CamNotch" [ref=f3e76] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-notch
+        - text: ·
+        - link "cam-face" [ref=f3e77] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-face
+        - text: ·
+        - link "CamKit" [ref=f3e78] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-kit

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam-face: Nhìn vào Mac. Máy tự mở khoá.</title>
+<meta name="description" content="Mở khoá Mac của bạn bằng khuôn mặt qua camera có sẵn, giống Face ID trên iPhone. Mọi thứ ở lại trên máy.">
+<meta property="og:title" content="cam-face: Nhìn vào Mac. Máy tự mở khoá.">
+<meta property="og:description" content="Mở khoá Mac của bạn bằng khuôn mặt qua camera có sẵn, giống Face ID trên iPhone. Mọi thứ ở lại trên máy.">
+<link rel="icon" href="../../assets/img/camlid-icon-light.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="alternate" hreflang="en" href="../../cam-face/">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../vi/"><span class="dot" aria-hidden="true"></span>Cam Group</a>
+<nav aria-label="Ứng dụng"><a href="../../vi/camlid/">CamLid</a><a href="../../vi/camnotch/">CamNotch</a><a href="../../vi/cam-face/" aria-current="page">cam-face</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../../cam-face/" hreflang="en">English</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<section class="app-hero">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/camface-icon-dark.png"><img class="icon" src="../../assets/img/camface-icon-light.png" alt="cam-face icon" width="150" height="150"></picture>
+<div>
+<h1>cam-face</h1>
+<p class="tagline">Nhìn vào Mac. Máy tự mở khoá.</p>
+<p>Mở khoá Mac của bạn bằng khuôn mặt qua camera có sẵn, giống Face ID trên iPhone. Mọi thứ ở lại trên máy.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-face" href="https://github.com/vdqvinh2004/cam-face/releases/latest">Tải về <small data-version></small></a><a class="btn ghost" href="https://github.com/vdqvinh2004/cam-face">Mã nguồn trên GitHub</a></div>
+<div class="facts"><span>Cần macOS 15 trở lên, chip Apple</span><span>Miễn phí, mã nguồn mở (MIT)</span><a href="https://github.com/vdqvinh2004/cam-face/releases">Mọi phiên bản</a></div>
+<div class="warn" role="note"><strong>Không phải Face ID</strong>Camera thường không có cảm biến độ sâu: ảnh chụp hay màn hình điện thoại bị chặn, nhưng video hoặc mặt nạ có thể lọt qua. Đọc <a href="https://github.com/vdqvinh2004/cam-face/blob/main/SECURITY.md">SECURITY.md</a> trước và chỉ dùng trên máy của bạn.</div>
+</div>
+</section>
+
+
+<section><h2>Tính năng</h2><ul class="features"><li><b>Đăng ký như Face ID.</b> Nhìn thẳng, rồi xoay đầu tới khi vòng tròn đầy. Mẫu khuôn mặt lưu trong Keychain; không giữ ảnh nào.</li><li><b>Mở khoá khi thức dậy.</b> Mở nắp hoặc đánh thức màn hình là bắt đầu quét. Cần khuôn mặt bạn trong 3 khung hình và một cái chớp mắt hoặc xoay đầu nhẹ.</li><li><b>Gõ mật khẩu cẩn thận.</b> Mật khẩu chỉ gửi tới màn hình khoá, không bao giờ tới app đang mở, và chỉ khi đúng phiên đó còn khoá.</li><li><b>Tạm dừng an toàn.</b> Sau 3 lần quét hỏng, khởi động lại hoặc sai mật khẩu, face unlock chờ tới khi bạn mở bằng mật khẩu một lần.</li></ul></section>
+<section id="install"><h2>Cài đặt</h2>
+<p>cam-face không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
+<ol class="steps"><li>Bấm <b>Tải về</b> ở trên để lấy <code>CamFace-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Mở file zip và kéo <b>CamFace.app</b> vào <b>Applications</b>.</li><li>Mở cam-face. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.</li><li>Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh cam-face và nhập mật khẩu máy. cam-face sẽ mở.</li></ol>
+<details><summary>Hoặc gỡ chặn bằng Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamFace.app</code></pre></details>
+<details><summary>Kiểm tra file tải về trước khi mở</summary><p>Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của Cam Group, tên <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamFace-*-macos-arm64.zip   # phải khớp với ghi chú phiên bản
+codesign -dv --verbose=2 /Applications/CamFace.app 2&gt;&amp;1 | grep Authority</code></pre></details>
+<h3>Bắt đầu</h3><ol class="steps"><li>Cho phép <b>camera</b> và <b>Accessibility</b> (để gõ mật khẩu).</li><li>Model khuôn mặt tự tải ở lần mở đầu. Sau đó bấm <b>Enroll Face</b>.</li><li>Settings › Password: nhập mật khẩu máy và bấm <b>Check and Save</b>.</li><li>Bật <b>Unlock with your face</b>, rồi bấm <b>Lock Screen to Try</b>.</li></ol>
+</section>
+<section><h2>Quyền riêng tư</h2><p>Không lưu ảnh. Mẫu khuôn mặt và mật khẩu nằm trong Keychain. Kết nối mạng: kiểm tra cập nhật và tải model một lần, đều tới github.com.</p></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>© 2026 Cam Group · Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.</span>
+<span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">cam-face</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
+</div></footer>
+<script src="../../assets/release.js" defer></script>
+</body>
+</html>

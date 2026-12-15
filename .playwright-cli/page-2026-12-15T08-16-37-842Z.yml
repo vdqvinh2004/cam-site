@@ -1,0 +1,94 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Cam Group" [ref=e5] [cursor=pointer]:
+        - /url: ""
+      - navigation "Apps" [ref=e7]:
+        - link "CamLid" [ref=e8] [cursor=pointer]:
+          - /url: camlid/
+        - link "CamNotch" [ref=e9] [cursor=pointer]:
+          - /url: camnotch/
+        - link "cam-face" [ref=e10] [cursor=pointer]:
+          - /url: cam-face/
+        - link "GitHub" [ref=e11] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004
+        - link "Tiếng Việt" [ref=e12] [cursor=pointer]:
+          - /url: vi/
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - paragraph [ref=e16]: Cam Group
+        - heading "Small Mac apps that do one thing well." [level=1] [ref=e17]
+        - paragraph [ref=e18]: "Native menu bar apps for Apple silicon Macs. Free, open source, and private: everything stays on your Mac."
+        - generic [ref=e19]:
+          - link "See the apps" [ref=e20] [cursor=pointer]:
+            - /url: "#apps"
+          - link "GitHub" [ref=e21] [cursor=pointer]:
+            - /url: https://github.com/vdqvinh2004
+      - region "Apps" [ref=e22]:
+        - generic [ref=e23]:
+          - article [ref=e24]:
+            - img "CamLid icon" [ref=e26]
+            - heading "CamLid" [level=3] [ref=e27]
+            - paragraph [ref=e28]: Close the lid. Your AI agents keep working.
+            - paragraph [ref=e29]: Keeps your Mac awake, even with the lid closed, while AI coding agents work, and lets it sleep when they finish.
+            - generic [ref=e30]:
+              - link "Learn more" [ref=e31] [cursor=pointer]:
+                - /url: camlid/
+              - link "Download" [ref=e32] [cursor=pointer]:
+                - /url: https://github.com/vdqvinh2004/cam-lid/releases/latest
+          - article [ref=e33]:
+            - img "CamNotch icon" [ref=e35]
+            - heading "CamNotch" [level=3] [ref=e36]
+            - paragraph [ref=e37]: Your MacBook notch, alive.
+            - paragraph [ref=e38]: "Turns the notch into a Dynamic Island: live activities beside the camera, a bubble for the next one, and system notices."
+            - generic [ref=e39]:
+              - link "Learn more" [ref=e40] [cursor=pointer]:
+                - /url: camnotch/
+              - link "Download" [ref=e41] [cursor=pointer]:
+                - /url: https://github.com/vdqvinh2004/cam-notch/releases/latest
+          - article [ref=e42]:
+            - img "cam-face icon" [ref=e44]
+            - heading "cam-face" [level=3] [ref=e45]
+            - paragraph [ref=e46]: Look at your Mac. It unlocks.
+            - paragraph [ref=e47]: Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.
+            - generic [ref=e48]:
+              - link "Learn more" [ref=e49] [cursor=pointer]:
+                - /url: cam-face/
+              - link "Download" [ref=e50] [cursor=pointer]:
+                - /url: https://github.com/vdqvinh2004/cam-face/releases/latest
+      - generic [ref=e51]:
+        - heading "Why Cam apps" [level=2] [ref=e52]
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - heading "Native macOS" [level=3] [ref=e55]
+            - paragraph [ref=e56]: SwiftUI and AppKit, system fonts and colours, Light and Dark, full keyboard and VoiceOver support.
+          - generic [ref=e57]:
+            - heading "Private by design" [level=3] [ref=e58]
+            - paragraph [ref=e59]: No accounts, no analytics. The only network call most apps make is the update check to GitHub.
+          - generic [ref=e60]:
+            - heading "One family" [level=3] [ref=e61]
+            - paragraph [ref=e62]: Every app is built on CamKit, a shared kit for Settings, menus, language and updates, so they look and behave alike.
+          - generic [ref=e63]:
+            - heading "Safe updates" [level=3] [ref=e64]
+            - paragraph [ref=e65]: Updates come from GitHub releases and install only when the checksum, the signature and the version all match.
+      - generic [ref=e66]:
+        - heading "About installing" [level=2] [ref=e67]
+        - paragraph [ref=e68]: Cam apps are signed with the Cam Group's own certificate, not an Apple Developer ID, so macOS asks you to approve the first launch once. Each app page shows the four steps.
+  - contentinfo [ref=e69]:
+    - generic [ref=e70]:
+      - generic [ref=e71]: © 2026 Cam Group · Made in Vietnam. Each app is free, open source and stays on your Mac.
+      - generic [ref=e72]:
+        - link "CamLid" [ref=e73] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-lid
+        - text: ·
+        - link "CamNotch" [ref=e74] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-notch
+        - text: ·
+        - link "cam-face" [ref=e75] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-face
+        - text: ·
+        - link "CamKit" [ref=e76] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-kit

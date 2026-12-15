@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamNotch: Phần notch của MacBook, sống động.</title>
+<meta name="description" content="Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống.">
+<meta property="og:title" content="CamNotch: Phần notch của MacBook, sống động.">
+<meta property="og:description" content="Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống.">
+<link rel="icon" href="../../assets/img/camlid-icon-light.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="alternate" hreflang="en" href="../../camnotch/">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../vi/"><span class="dot" aria-hidden="true"></span>Cam Group</a>
+<nav aria-label="Ứng dụng"><a href="../../vi/camlid/">CamLid</a><a href="../../vi/camnotch/" aria-current="page">CamNotch</a><a href="../../vi/cam-face/">cam-face</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../../camnotch/" hreflang="en">English</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<section class="app-hero">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/camnotch-icon-dark.png"><img class="icon" src="../../assets/img/camnotch-icon-light.png" alt="CamNotch icon" width="150" height="150"></picture>
+<div>
+<h1>CamNotch</h1>
+<p class="tagline">Phần notch của MacBook, sống động.</p>
+<p>Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-notch" href="https://github.com/vdqvinh2004/cam-notch/releases/latest">Tải về <small data-version></small></a><a class="btn ghost" href="https://github.com/vdqvinh2004/cam-notch">Mã nguồn trên GitHub</a></div>
+<div class="facts"><span>Cần macOS 15 trở lên, chip Apple</span><span>Miễn phí, mã nguồn mở (MIT)</span><a href="https://github.com/vdqvinh2004/cam-notch/releases">Mọi phiên bản</a></div>
+
+</div>
+</section>
+<figure class="shots" style="margin:10px 0 0"><img src="../../assets/img/camnotch-island.png" alt="Island hiện cuộc gọi FaceTime; bubble bên cạnh hiện đang ghi màn hình, +1 hoạt động nữa" width="1520"></figure>
+<section><div class="shots two"><figure><img src="../../assets/img/camnotch-live.png" alt="Trang Live: cuộc gọi, ghi màn hình và file đang tải 62%" loading="lazy"><figcaption>Live: cuộc gọi, ghi màn hình và file đang tải cùng lúc.</figcaption></figure><figure><img src="../../assets/img/camnotch-calendar.png" alt="Trang lịch: cuộc họp đang diễn ra, còn 20 phút" loading="lazy"><figcaption>Sự kiện đang diễn ra và thời gian còn lại.</figcaption></figure><figure><img src="../../assets/img/camnotch-notice.png" alt="Thông báo: AirPods Pro đã kết nối, pin 76%" loading="lazy"><figcaption>Thông báo thiết bị kèm mức pin.</figcaption></figure></div></section>
+<section><h2>Tính năng</h2><ul class="features"><li><b>Live activity.</b> Bài hát với sóng âm, sự kiện sắp tới, cuộc gọi hay ghi màn hình kèm đồng hồ, app đang dùng mic hoặc camera, file tải về và AirDrop.</li><li><b>Bubble cho hoạt động kế tiếp.</b> Hoạt động thứ hai nằm trong bubble cạnh island, kèm +N khi còn nhiều hơn.</li><li><b>Rê chuột để mở.</b> Now Playing có nút điều khiển, sự kiện đang diễn ra có nút Join, trang Live, File Tray và thời tiết.</li><li><b>Thông báo hệ thống.</b> Âm lượng, độ sáng, đầu ra âm thanh, thiết bị Bluetooth và pin, pin Mac và Focus.</li><li><b>Widget màn hình khoá.</b> Trình phát, pin, Focus, thời tiết và sự kiện tới dưới đồng hồ (tuỳ chọn).</li><li><b>English và Tiếng Việt.</b> Theo ngôn ngữ của máy, hoặc chọn trong Settings.</li></ul></section>
+<section id="install"><h2>Cài đặt</h2>
+<p>CamNotch không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
+<ol class="steps"><li>Bấm <b>Tải về</b> ở trên để lấy <code>CamNotch-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Mở file zip và kéo <b>CamNotch.app</b> vào <b>Applications</b>.</li><li>Mở CamNotch. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.</li><li>Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh CamNotch và nhập mật khẩu máy. CamNotch sẽ mở.</li></ol>
+<details><summary>Hoặc gỡ chặn bằng Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamNotch.app</code></pre></details>
+<details><summary>Kiểm tra file tải về trước khi mở</summary><p>Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của Cam Group, tên <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamNotch-*-macos-arm64.zip   # phải khớp với ghi chú phiên bản
+codesign -dv --verbose=2 /Applications/CamNotch.app 2&gt;&amp;1 | grep Authority</code></pre></details>
+
+</section>
+<section><h2>Quyền riêng tư</h2><p>Không có gì rời khỏi máy, trừ việc kiểm tra cập nhật và, khi bật Thời tiết, vị trí làm tròn khoảng 1 km gửi tới Open-Meteo. Thông báo lịch chỉ có số lượng, không có tên sự kiện.</p></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>© 2026 Cam Group · Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.</span>
+<span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">cam-face</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
+</div></footer>
+<script src="../../assets/release.js" defer></script>
+</body>
+</html>

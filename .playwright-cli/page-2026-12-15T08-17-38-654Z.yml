@@ -1,0 +1,87 @@
+- generic [active] [ref=f6e1]:
+  - link "Tới nội dung" [ref=f6e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - link "Cam Group" [ref=f6e5] [cursor=pointer]:
+        - /url: ../../vi/
+      - navigation "Ứng dụng" [ref=f6e7]:
+        - link "CamLid" [ref=f6e8] [cursor=pointer]:
+          - /url: ../../vi/camlid/
+        - link "CamNotch" [ref=f6e9] [cursor=pointer]:
+          - /url: ../../vi/camnotch/
+        - link "cam-face" [ref=f6e10] [cursor=pointer]:
+          - /url: ../../vi/cam-face/
+        - link "GitHub" [ref=f6e11] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004
+        - link "English" [ref=f6e12] [cursor=pointer]:
+          - /url: ../../camnotch/
+  - main [ref=f6e13]:
+    - generic [ref=f6e14]:
+      - generic [ref=f6e15]:
+        - img "CamNotch icon" [ref=f6e17]
+        - generic [ref=f6e18]:
+          - heading "CamNotch" [level=1] [ref=f6e19]
+          - paragraph [ref=f6e20]: Phần notch của MacBook, sống động.
+          - paragraph [ref=f6e21]: "Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống."
+          - generic [ref=f6e22]:
+            - link "Tải về" [ref=f6e23] [cursor=pointer]:
+              - /url: https://github.com/vdqvinh2004/cam-notch/releases/latest
+            - link "Mã nguồn trên GitHub" [ref=f6e24] [cursor=pointer]:
+              - /url: https://github.com/vdqvinh2004/cam-notch
+          - generic [ref=f6e25]:
+            - generic [ref=f6e26]: Cần macOS 15 trở lên, chip Apple
+            - generic [ref=f6e27]: Miễn phí, mã nguồn mở (MIT)
+            - link "Mọi phiên bản" [ref=f6e28] [cursor=pointer]:
+              - /url: https://github.com/vdqvinh2004/cam-notch/releases
+      - figure [ref=f6e29]:
+        - img "Island hiện cuộc gọi FaceTime; bubble bên cạnh hiện đang ghi màn hình, +1 hoạt động nữa" [ref=f6e30]
+      - generic [ref=f6e32]:
+        - 'figure "Live: cuộc gọi, ghi màn hình và file đang tải cùng lúc." [ref=f6e33]':
+          - 'img "Trang Live: cuộc gọi, ghi màn hình và file đang tải 62%" [ref=f6e34]'
+        - figure "Sự kiện đang diễn ra và thời gian còn lại." [ref=f6e36]:
+          - 'img "Trang lịch: cuộc họp đang diễn ra, còn 20 phút" [ref=f6e37]'
+        - figure "Thông báo thiết bị kèm mức pin." [ref=f6e39]:
+          - 'img "Thông báo: AirPods Pro đã kết nối, pin 76%" [ref=f6e40]'
+      - generic [ref=f6e42]:
+        - heading "Tính năng" [level=2] [ref=f6e43]
+        - list [ref=f6e44]:
+          - listitem [ref=f6e45]: Live activity. Bài hát với sóng âm, sự kiện sắp tới, cuộc gọi hay ghi màn hình kèm đồng hồ, app đang dùng mic hoặc camera, file tải về và AirDrop.
+          - listitem [ref=f6e46]: Bubble cho hoạt động kế tiếp. Hoạt động thứ hai nằm trong bubble cạnh island, kèm +N khi còn nhiều hơn.
+          - listitem [ref=f6e47]: Rê chuột để mở. Now Playing có nút điều khiển, sự kiện đang diễn ra có nút Join, trang Live, File Tray và thời tiết.
+          - listitem [ref=f6e48]: Thông báo hệ thống. Âm lượng, độ sáng, đầu ra âm thanh, thiết bị Bluetooth và pin, pin Mac và Focus.
+          - listitem [ref=f6e49]: Widget màn hình khoá. Trình phát, pin, Focus, thời tiết và sự kiện tới dưới đồng hồ (tuỳ chọn).
+          - listitem [ref=f6e50]: English và Tiếng Việt. Theo ngôn ngữ của máy, hoặc chọn trong Settings.
+      - generic [ref=f6e51]:
+        - heading "Cài đặt" [level=2] [ref=f6e52]
+        - paragraph [ref=f6e53]: CamNotch không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.
+        - list [ref=f6e54]:
+          - listitem [ref=f6e55]:
+            - text: Bấm Tải về ở trên để lấy
+            - code [ref=f6e56]: CamNotch-<version>-macos-arm64.zip
+            - text: .
+          - listitem [ref=f6e57]: Mở file zip và kéo CamNotch.app vào Applications.
+          - listitem [ref=f6e58]: "Mở CamNotch. macOS báo không xác minh được ứng dụng: bấm Done, đừng bấm Move to Trash."
+          - listitem [ref=f6e59]: Mở System Settings › Privacy & Security, kéo xuống, bấm Open Anyway cạnh CamNotch và nhập mật khẩu máy. CamNotch sẽ mở.
+        - group [ref=f6e60]:
+          - generic "Hoặc gỡ chặn bằng Terminal" [ref=f6e61] [cursor=pointer]
+        - group [ref=f6e62]:
+          - generic "Kiểm tra file tải về trước khi mở" [ref=f6e63] [cursor=pointer]
+      - generic [ref=f6e64]:
+        - heading "Quyền riêng tư" [level=2] [ref=f6e65]
+        - paragraph [ref=f6e66]: Không có gì rời khỏi máy, trừ việc kiểm tra cập nhật và, khi bật Thời tiết, vị trí làm tròn khoảng 1 km gửi tới Open-Meteo. Thông báo lịch chỉ có số lượng, không có tên sự kiện.
+  - contentinfo [ref=f6e67]:
+    - generic [ref=f6e68]:
+      - generic [ref=f6e69]: © 2026 Cam Group · Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.
+      - generic [ref=f6e70]:
+        - link "CamLid" [ref=f6e71] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-lid
+        - text: ·
+        - link "CamNotch" [ref=f6e72] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-notch
+        - text: ·
+        - link "cam-face" [ref=f6e73] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-face
+        - text: ·
+        - link "CamKit" [ref=f6e74] [cursor=pointer]:
+          - /url: https://github.com/vdqvinh2004/cam-kit

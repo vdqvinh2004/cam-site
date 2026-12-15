@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam-face: Look at your Mac. It unlocks.</title>
+<meta name="description" content="Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.">
+<meta property="og:title" content="cam-face: Look at your Mac. It unlocks.">
+<meta property="og:description" content="Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.">
+<link rel="icon" href="../assets/img/camlid-icon-light.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="vi" href="../vi/cam-face/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../"><span class="dot" aria-hidden="true"></span>Cam Group</a>
+<nav aria-label="Apps"><a href="../camlid/">CamLid</a><a href="../camnotch/">CamNotch</a><a href="../cam-face/" aria-current="page">cam-face</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../vi/cam-face/" hreflang="vi">Tiếng Việt</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<section class="app-hero">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/camface-icon-dark.png"><img class="icon" src="../assets/img/camface-icon-light.png" alt="cam-face icon" width="150" height="150"></picture>
+<div>
+<h1>cam-face</h1>
+<p class="tagline">Look at your Mac. It unlocks.</p>
+<p>Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-face" href="https://github.com/vdqvinh2004/cam-face/releases/latest">Download <small data-version></small></a><a class="btn ghost" href="https://github.com/vdqvinh2004/cam-face">Source on GitHub</a></div>
+<div class="facts"><span>Needs macOS 15 or later on Apple silicon</span><span>Free and open source (MIT)</span><a href="https://github.com/vdqvinh2004/cam-face/releases">All releases</a></div>
+<div class="warn" role="note"><strong>Not Face ID</strong>A normal camera has no depth sensor: a photo or an obvious phone screen is blocked, but a video or a mask can get through. Read <a href="https://github.com/vdqvinh2004/cam-face/blob/main/SECURITY.md">SECURITY.md</a> first and use it only on your own Mac.</div>
+</div>
+</section>
+
+
+<section><h2>What it does</h2><ul class="features"><li><b>Face ID-style enrollment.</b> Look straight, then turn your head until the ring is full. Face samples go to your login Keychain; no images are kept.</li><li><b>Unlock on wake.</b> Open the lid or wake the display and the scan starts. A match needs your face on 3 frames and a blink or small head turn.</li><li><b>Careful typing.</b> The password goes only to the Lock Screen, never to the app in front, and only while the same session is locked.</li><li><b>Safety pause.</b> After 3 failed scans, a restart or a wrong password, face unlock waits until you unlock once with your password.</li></ul></section>
+<section id="install"><h2>Install</h2>
+<p>cam-face has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; later versions install from Settings › Updates.</p>
+<ol class="steps"><li>Click <b>Download</b> above to get <code>CamFace-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Open the zip and drag <b>CamFace.app</b> into <b>Applications</b>.</li><li>Open cam-face. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.</li><li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to cam-face. Confirm with your password, and cam-face opens.</li></ol>
+<details><summary>Or clear the block in Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamFace.app</code></pre></details>
+<details><summary>Check the download first</summary><p>Every release's notes list the zip's SHA-256. All Cam apps are signed with the Cam Group certificate, named <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamFace-*-macos-arm64.zip   # must match the release notes
+codesign -dv --verbose=2 /Applications/CamFace.app 2&gt;&amp;1 | grep Authority</code></pre></details>
+<h3>First steps</h3><ol class="steps"><li>Allow the <b>camera</b> and <b>Accessibility</b> (to type the password).</li><li>The face model downloads on first launch. Then <b>Enroll Face</b>.</li><li>Settings › Password: type your Mac password and click <b>Check and Save</b>.</li><li>Turn on <b>Unlock with your face</b>, then <b>Lock Screen to Try</b>.</li></ol>
+</section>
+<section><h2>Privacy</h2><p>No images are stored. Face samples and the password live in your login Keychain. Network use: update checks and the one-time model download, all to github.com.</p></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>© 2026 Cam Group · Every app is free, open source and stays on your Mac.</span>
+<span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">cam-face</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
+</div></footer>
+<script src="../assets/release.js" defer></script>
+</body>
+</html>

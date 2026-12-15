@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamNotch: Your MacBook notch, alive.</title>
+<meta name="description" content="Turns the notch into a Dynamic Island: live activities beside the camera, a bubble for the next one, and system notices.">
+<meta property="og:title" content="CamNotch: Your MacBook notch, alive.">
+<meta property="og:description" content="Turns the notch into a Dynamic Island: live activities beside the camera, a bubble for the next one, and system notices.">
+<link rel="icon" href="../assets/img/camlid-icon-light.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="vi" href="../vi/camnotch/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../"><span class="dot" aria-hidden="true"></span>Cam Group</a>
+<nav aria-label="Apps"><a href="../camlid/">CamLid</a><a href="../camnotch/" aria-current="page">CamNotch</a><a href="../cam-face/">cam-face</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../vi/camnotch/" hreflang="vi">Tiếng Việt</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<section class="app-hero">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/img/camnotch-icon-dark.png"><img class="icon" src="../assets/img/camnotch-icon-light.png" alt="CamNotch icon" width="150" height="150"></picture>
+<div>
+<h1>CamNotch</h1>
+<p class="tagline">Your MacBook notch, alive.</p>
+<p>Turns the notch into a Dynamic Island: live activities beside the camera, a bubble for the next one, and system notices.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-notch" href="https://github.com/vdqvinh2004/cam-notch/releases/latest">Download <small data-version></small></a><a class="btn ghost" href="https://github.com/vdqvinh2004/cam-notch">Source on GitHub</a></div>
+<div class="facts"><span>Needs macOS 15 or later on Apple silicon</span><span>Free and open source (MIT)</span><a href="https://github.com/vdqvinh2004/cam-notch/releases">All releases</a></div>
+
+</div>
+</section>
+<figure class="shots" style="margin:10px 0 0"><img src="../assets/img/camnotch-island.png" alt="The island shows a FaceTime call; a bubble beside it shows a screen recording, +1 more" width="1520"></figure>
+<section><div class="shots two"><figure><img src="../assets/img/camnotch-live.png" alt="The Live page: a call, a screen recording and a download at 62%" loading="lazy"><figcaption>Live: calls, recording and transfers together.</figcaption></figure><figure><img src="../assets/img/camnotch-calendar.png" alt="The calendar page: the current meeting with 20 min left" loading="lazy"><figcaption>The event under way, with the time left.</figcaption></figure><figure><img src="../assets/img/camnotch-notice.png" alt="A notice: AirPods Pro connected, battery 76%" loading="lazy"><figcaption>Device notices with their battery.</figcaption></figure></div></section>
+<section><h2>What it does</h2><ul class="features"><li><b>Live activities.</b> A track with its waveform, the next event, a call or screen recording with its timer, the app using the mic or camera, downloads and AirDrop.</li><li><b>A bubble for the next one.</b> A second activity waits in a bubble beside the island, with +N when more are running.</li><li><b>Hover to open.</b> Now Playing with controls, the live event with Join for meetings, a Live page, the File Tray and weather.</li><li><b>System notices.</b> Volume, brightness, audio output, Bluetooth devices and batteries, Mac battery and Focus.</li><li><b>Lock Screen widgets.</b> Player, batteries, Focus, weather and the next event below the clock (optional).</li><li><b>English and Tiếng Việt.</b> Follows your Mac's language, or pick one in Settings.</li></ul></section>
+<section id="install"><h2>Install</h2>
+<p>CamNotch has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; later versions install from Settings › Updates.</p>
+<ol class="steps"><li>Click <b>Download</b> above to get <code>CamNotch-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Open the zip and drag <b>CamNotch.app</b> into <b>Applications</b>.</li><li>Open CamNotch. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.</li><li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to CamNotch. Confirm with your password, and CamNotch opens.</li></ol>
+<details><summary>Or clear the block in Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamNotch.app</code></pre></details>
+<details><summary>Check the download first</summary><p>Every release's notes list the zip's SHA-256. All Cam apps are signed with the Cam Group certificate, named <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamNotch-*-macos-arm64.zip   # must match the release notes
+codesign -dv --verbose=2 /Applications/CamNotch.app 2&gt;&amp;1 | grep Authority</code></pre></details>
+
+</section>
+<section><h2>Privacy</h2><p>Nothing leaves the Mac except the update check and, with Weather on, your location rounded to about 1 km, sent to Open-Meteo. Calendar notices carry counts, not event names.</p></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>© 2026 Cam Group · Every app is free, open source and stays on your Mac.</span>
+<span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">cam-face</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
+</div></footer>
+<script src="../assets/release.js" defer></script>
+</body>
+</html>

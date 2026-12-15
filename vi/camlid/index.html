@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CamLid: Gập máy lại. Agent AI vẫn tiếp tục làm việc.</title>
+<meta name="description" content="Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc.">
+<meta property="og:title" content="CamLid: Gập máy lại. Agent AI vẫn tiếp tục làm việc.">
+<meta property="og:description" content="Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc.">
+<link rel="icon" href="../../assets/img/camlid-icon-light.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="alternate" hreflang="en" href="../../camlid/">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../vi/"><span class="dot" aria-hidden="true"></span>Cam Group</a>
+<nav aria-label="Ứng dụng"><a href="../../vi/camlid/" aria-current="page">CamLid</a><a href="../../vi/camnotch/">CamNotch</a><a href="../../vi/cam-face/">cam-face</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../../camlid/" hreflang="en">English</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap">
+<section class="app-hero">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/camlid-icon-dark.png"><img class="icon" src="../../assets/img/camlid-icon-light.png" alt="CamLid icon" width="150" height="150"></picture>
+<div>
+<h1>CamLid</h1>
+<p class="tagline">Gập máy lại. Agent AI vẫn tiếp tục làm việc.</p>
+<p>Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc.</p>
+<div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-lid" href="https://github.com/vdqvinh2004/cam-lid/releases/latest">Tải về <small data-version></small></a><a class="btn ghost" href="https://github.com/vdqvinh2004/cam-lid">Mã nguồn trên GitHub</a></div>
+<div class="facts"><span>Cần macOS 14 trở lên, chip Apple</span><span>Miễn phí, mã nguồn mở (MIT)</span><a href="https://github.com/vdqvinh2004/cam-lid/releases">Mọi phiên bản</a></div>
+<div class="warn" role="note"><strong>Mới thử trên một máy</strong>Chế độ gập máy đã kiểm chứng trên Mac17,3 với macOS 26A434. Ở máy khác, nó tắt cho tới khi bạn chọn <i>Allow on this untested Mac</i> trong Settings › Closed Lid.</div>
+</div>
+</section>
+
+<section><div class="shots two"><figure><img src="../../assets/img/camlid-dashboard.png" alt="Dashboard CamLid: phiên Auto giữ Mac thức trong lúc Orca làm việc" loading="lazy"><figcaption>Auto giữ máy thức khi agent bạn chọn đang làm việc.</figcaption></figure><figure><img src="../../assets/img/camlid-agents.png" alt="Settings › Agents: các agent và nguồn nhạc được phép hoãn giấc ngủ" loading="lazy"><figcaption>Chọn agent được phép giữ máy thức: hơn 30 agent terminal, editor và model chạy local.</figcaption></figure></div></section>
+<section><h2>Tính năng</h2><ul class="features"><li><b>Nhận ra agent.</b> Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. Không cài hook hay plugin: CamLid chỉ quan sát.</li><li><b>Auto và Timed.</b> Auto giữ máy thức khi agent bạn chọn đang chạy, xong thì cho ngủ. Timed giữ máy thức trong thời gian bạn đặt.</li><li><b>Gập máy vẫn chạy.</b> Một helper nhỏ chạy quyền root giữ máy thức khi gập, và trả lại cài đặt ngủ nếu CamLid thoát hay bị lỗi.</li><li><b>Tự dừng an toàn.</b> Pin yếu, máy nóng, rút sạc hoặc hết giờ sẽ kết thúc phiên, và menu cho biết lý do.</li><li><b>Thông báo.</b> Khi agent xong việc hoặc sắp phải dừng, gửi cả tới điện thoại qua ntfy hoặc Telegram (tuỳ chọn).</li><li><b>Cho script.</b> Lệnh camlid, Shortcuts, link camlid:// và phím tắt ⌃⌥⌘K.</li></ul></section>
+<section id="install"><h2>Cài đặt</h2>
+<p>CamLid không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
+<ol class="steps"><li>Bấm <b>Tải về</b> ở trên để lấy <code>CamLid-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Mở file zip và kéo <b>CamLid.app</b> vào <b>Applications</b>.</li><li>Mở CamLid. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.</li><li>Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh CamLid và nhập mật khẩu máy. CamLid sẽ mở.</li></ol>
+<details><summary>Hoặc gỡ chặn bằng Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamLid.app</code></pre></details>
+<details><summary>Kiểm tra file tải về trước khi mở</summary><p>Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của Cam Group, tên <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamLid-*-macos-arm64.zip   # phải khớp với ghi chú phiên bản
+codesign -dv --verbose=2 /Applications/CamLid.app 2&gt;&amp;1 | grep Authority</code></pre></details>
+<h3>Bắt đầu</h3><ol class="steps"><li>Bấm icon CamLid trên thanh menu.</li><li>Settings › Closed Lid: bấm <b>Install helper…</b>, rồi bật <b>Keep awake with the lid closed</b>.</li><li>Settings › Agents: chọn agent được phép giữ máy thức.</li><li>Trong Dashboard, bấm <b>Auto</b> hoặc <b>Timed</b>.</li></ol>
+</section>
+<section><h2>Quyền riêng tư</h2><p>Lịch sử ở lại trên máy và không bao giờ lưu prompt, code hay transcript. Kết nối mạng chỉ để kiểm tra cập nhật, và gửi thông báo tới điện thoại nếu bạn bật.</p></section>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>© 2026 Cam Group · Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.</span>
+<span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">cam-face</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
+</div></footer>
+<script src="../../assets/release.js" defer></script>
+</body>
+</html>
