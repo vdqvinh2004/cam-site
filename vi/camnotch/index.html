@@ -7,7 +7,10 @@
 <meta name="description" content="Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống.">
 <meta property="og:title" content="CamNotch: Phần notch của MacBook, sống động.">
 <meta property="og:description" content="Biến notch thành Dynamic Island: live activity cạnh camera, bubble cho hoạt động tiếp theo, và thông báo hệ thống.">
-<link rel="icon" href="../../assets/img/camlid-icon-light.png">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<script>try{var c=localStorage.getItem("cam-theme");if(c==="light"||c==="dark")document.documentElement.dataset.theme=c}catch(e){}</script>
+<link rel="icon" href="../../assets/img/favicon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" hreflang="en" href="../../camnotch/">
 </head>
@@ -15,12 +18,13 @@
 <a class="skip" href="#main">Tới nội dung</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="../../vi/"><span class="dot" aria-hidden="true"></span>Cam Group</a>
-<nav aria-label="Ứng dụng"><a href="../../vi/camlid/">CamLid</a><a href="../../vi/camnotch/" aria-current="page">CamNotch</a><a href="../../vi/camface/">CamFace</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../../camnotch/" hreflang="en">English</a></nav>
+<nav aria-label="Ứng dụng"><a href="../../vi/camlid/">CamLid</a><a href="../../vi/camnotch/" aria-current="page">CamNotch</a><a href="../../vi/camface/">CamFace</a><a href="https://github.com/vdqvinh2004">GitHub</a></nav>
+<div class="tools"><div class="theme" role="group" aria-label="Giao diện"><button type="button" data-theme-choice="auto" aria-pressed="true" title="Tự động"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span class="sr">Tự động</span></button><button type="button" data-theme-choice="light" aria-pressed="false" title="Sáng"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M3.3 12.7l1.2-1.2M11.5 4.5l1.2-1.2"/></svg><span class="sr">Sáng</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tối"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.7A5.6 5.6 0 0 1 6.3 2.8a5.6 5.6 0 1 0 6.9 6.9z"/></svg><span class="sr">Tối</span></button></div><a class="lang" href="../../camnotch/" hreflang="en" lang="en">English</a></div>
 </div></header>
 <main id="main">
 <div class="wrap">
 <section class="app-hero">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/camnotch-icon-dark.png"><img class="icon" src="../../assets/img/camnotch-icon-light.png" alt="CamNotch icon" width="150" height="150"></picture>
+<span class="icon"><img class="only-light" src="../../assets/img/camnotch-icon-light.webp" alt="CamNotch icon" width="150" height="150"><img class="only-dark" src="../../assets/img/camnotch-icon-dark.webp" alt="CamNotch icon" width="150" height="150"></span>
 <div>
 <h1>CamNotch</h1>
 <p class="tagline">Phần notch của MacBook, sống động.</p>
@@ -30,8 +34,8 @@
 
 </div>
 </section>
-<figure class="shots" style="margin:10px 0 0"><img src="../../assets/img/camnotch-island.png" alt="Island hiện cuộc gọi FaceTime; bubble bên cạnh hiện đang ghi màn hình, +1 hoạt động nữa" width="1520"></figure>
-<section><div class="shots two"><figure><img src="../../assets/img/camnotch-live.png" alt="Trang Live: cuộc gọi, ghi màn hình và file đang tải 62%" loading="lazy"><figcaption>Live: cuộc gọi, ghi màn hình và file đang tải cùng lúc.</figcaption></figure><figure><img src="../../assets/img/camnotch-calendar.png" alt="Trang lịch: cuộc họp đang diễn ra, còn 20 phút" loading="lazy"><figcaption>Sự kiện đang diễn ra và thời gian còn lại.</figcaption></figure><figure><img src="../../assets/img/camnotch-notice.png" alt="Thông báo: AirPods Pro đã kết nối, pin 76%" loading="lazy"><figcaption>Thông báo thiết bị kèm mức pin.</figcaption></figure></div></section>
+<figure class="hero-shot"><img src="../../assets/img/camnotch-island.webp" alt="Island hiện cuộc gọi FaceTime; bubble bên cạnh hiện đang ghi màn hình, +1 hoạt động nữa" width="1520" height="136"></figure>
+<section><div class="shots"><figure><img src="../../assets/img/camnotch-live.webp" alt="Trang Live: cuộc gọi, ghi màn hình và file đang tải 62%" width="1520" height="548" loading="lazy" decoding="async"><figcaption>Live: cuộc gọi, ghi màn hình và file đang tải cùng lúc.</figcaption></figure><figure><img src="../../assets/img/camnotch-calendar.webp" alt="Trang lịch: cuộc họp đang diễn ra, còn 20 phút" width="1520" height="356" loading="lazy" decoding="async"><figcaption>Sự kiện đang diễn ra và thời gian còn lại.</figcaption></figure><figure><img src="../../assets/img/camnotch-notice.webp" alt="Thông báo: AirPods Pro đã kết nối, pin 76%" width="1520" height="136" loading="lazy" decoding="async"><figcaption>Thông báo thiết bị kèm mức pin.</figcaption></figure></div></section>
 <section><h2>Tính năng</h2><ul class="features"><li><b>Live activity.</b> Bài hát với sóng âm, sự kiện sắp tới, cuộc gọi hay ghi màn hình kèm đồng hồ, app đang dùng mic hoặc camera, file tải về và AirDrop.</li><li><b>Bubble cho hoạt động kế tiếp.</b> Hoạt động thứ hai nằm trong bubble cạnh island, kèm +N khi còn nhiều hơn.</li><li><b>Rê chuột để mở.</b> Now Playing có nút điều khiển, sự kiện đang diễn ra có nút Join, trang Live, File Tray và thời tiết.</li><li><b>Thông báo hệ thống.</b> Âm lượng, độ sáng, đầu ra âm thanh, thiết bị Bluetooth và pin, pin Mac và Focus.</li><li><b>Widget màn hình khoá.</b> Trình phát, pin, Focus, thời tiết và sự kiện tới dưới đồng hồ (tuỳ chọn).</li><li><b>English và Tiếng Việt.</b> Theo ngôn ngữ của máy, hoặc chọn trong Settings.</li></ul></section>
 <section id="install"><h2>Cài đặt</h2>
 <p>CamNotch không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
@@ -49,6 +53,7 @@ codesign -dv --verbose=2 /Applications/CamNotch.app 2&gt;&amp;1 | grep Authority
 <span>© 2026 Cam Group · Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.</span>
 <span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">CamFace</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
 </div></footer>
+<script src="../../assets/theme.js" defer></script>
 <script src="../../assets/release.js" defer></script>
 </body>
 </html>

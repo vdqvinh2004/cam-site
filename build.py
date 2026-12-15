@@ -12,7 +12,8 @@ GITHUB = "https://github.com/vdqvinh2004"
 # Text that appears on every page, per language.
 UI = {
     "en": {
-        "lang_name": "Tiếng Việt", "home": "Home", "apps": "Apps", "download": "Download",
+        "lang_name": "Tiếng Việt", "home": "Home", "skip": "Skip to content",
+        "theme": "Appearance", "themes": ("Auto", "Light", "Dark"), "apps": "Apps", "download": "Download",
         "learn": "Learn more", "github": "GitHub", "source": "Source on GitHub", "all_releases": "All releases",
         "free": "Free and open source (MIT)", "needs": "Needs {min} or later on Apple silicon",
         "features": "What it does", "install": "Install", "privacy": "Privacy", "quick": "First steps",
@@ -35,7 +36,8 @@ UI = {
         "desc_home": "CamLid, CamNotch and CamFace: free, open-source menu bar apps for Apple silicon Macs.",
     },
     "vi": {
-        "lang_name": "English", "home": "Trang chủ", "apps": "Ứng dụng", "download": "Tải về",
+        "lang_name": "English", "home": "Trang chủ", "skip": "Tới nội dung",
+        "theme": "Giao diện", "themes": ("Tự động", "Sáng", "Tối"), "apps": "Ứng dụng", "download": "Tải về",
         "learn": "Xem chi tiết", "github": "GitHub", "source": "Mã nguồn trên GitHub", "all_releases": "Mọi phiên bản",
         "free": "Miễn phí, mã nguồn mở (MIT)", "needs": "Cần {min} trở lên, chip Apple",
         "features": "Tính năng", "install": "Cài đặt", "privacy": "Quyền riêng tư", "quick": "Bắt đầu",
@@ -61,8 +63,8 @@ UI = {
 
 HOME = {
     "en": {
-        "eyebrow": "Cam Group",
-        "h1": 'Small Mac apps that do <span class="gradient-text">one thing well</span>.',
+        "h1": "Small Mac apps that do <em>one thing well</em>.",
+        "apps_h": "The apps",
         "lead": "Native menu bar apps for Apple silicon Macs. Free, open source, and private: everything stays on your Mac.",
         "cta": "See the apps",
         "why": "Why Cam apps",
@@ -74,11 +76,11 @@ HOME = {
         ],
         "install_h": "About installing",
         "install_p": "Cam apps are signed with the Cam Group's own certificate, not an Apple Developer ID, so macOS asks you "
-                     "to approve the first launch once. Each app page shows the four steps.",
+                     "to approve the first launch once. Each app page shows the four steps:",
     },
     "vi": {
-        "eyebrow": "Cam Group",
-        "h1": 'Ứng dụng Mac nhỏ, <span class="gradient-text">làm tốt một việc</span>.',
+        "h1": "Ứng dụng Mac nhỏ, <em>làm tốt một việc</em>.",
+        "apps_h": "Các ứng dụng",
         "lead": "Ứng dụng thanh menu thuần macOS cho Mac chip Apple. Miễn phí, mã nguồn mở và riêng tư: mọi thứ ở lại trên máy bạn.",
         "cta": "Xem các ứng dụng",
         "why": "Vì sao chọn app Cam",
@@ -90,7 +92,7 @@ HOME = {
         ],
         "install_h": "Về việc cài đặt",
         "install_p": "App Cam được ký bằng chứng chỉ riêng của Cam Group, không phải Apple Developer ID, nên macOS hỏi bạn "
-                     "duyệt lần mở đầu tiên. Trang của mỗi app có đủ 4 bước.",
+                     "duyệt lần mở đầu tiên. Trang của mỗi app có đủ 4 bước:",
     },
 }
 
@@ -230,16 +232,56 @@ def rel(depth):
     return "../" * depth
 
 
+def webp_size(name):
+    """Width and height of a WebP in assets/img, so images reserve their space before they load."""
+    b = (ROOT / "assets" / "img" / name).read_bytes()
+    kind = b[12:16]
+    if kind == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    if kind == b"VP8L":
+        bits = int.from_bytes(b[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if kind == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    raise ValueError(f"not a WebP: {name}")
+
+
+def picture(prefix, name, alt, cls="", lazy=True):
+    w, h = webp_size(name)
+    extra = ' loading="lazy" decoding="async"' if lazy else ""
+    klass = f' class="{cls}"' if cls else ""
+    return f'<img{klass} src="{prefix}assets/img/{name}" alt="{alt}" width="{w}" height="{h}"{extra}>'
+
+
 def icon(app, prefix, size, cls="icon"):
+    """Both appearances of the icon; CSS shows the one matching the chosen or system theme."""
     base = f"{prefix}assets/img/{app['icon']}-icon"
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{base}-dark.png">'
-            f'<img class="{cls}" src="{base}-light.png" alt="{app["name"]} icon" width="{size}" height="{size}"></picture>')
+    alt = f"{app['name']} icon"
+    return (f'<span class="{cls}">'
+            f'<img class="only-light" src="{base}-light.webp" alt="{alt}" width="{size}" height="{size}">'
+            f'<img class="only-dark" src="{base}-dark.webp" alt="{alt}" width="{size}" height="{size}"></span>')
 
 
 def download_button(app, lang, cls="btn primary"):
     t = UI[lang]
     return (f'<a class="{cls}" data-repo="vdqvinh2004/{app["repo"]}" href="{GITHUB}/{app["repo"]}/releases/latest">'
             f'{t["download"]} <small data-version></small></a>')
+
+
+THEME_ICONS = {
+    "auto": '<circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/>',
+    "light": '<circle cx="8" cy="8" r="2.8"/><path d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M3.3 12.7l1.2-1.2M11.5 4.5l1.2-1.2"/>',
+    "dark": '<path d="M13.2 9.7A5.6 5.6 0 0 1 6.3 2.8a5.6 5.6 0 1 0 6.9 6.9z"/>',
+}
+
+
+def theme_switch(lang):
+    t = UI[lang]
+    buttons = "".join(
+        f'<button type="button" data-theme-choice="{key}" aria-pressed="{"true" if key == "auto" else "false"}" title="{label}">'
+        f'<svg viewBox="0 0 16 16" aria-hidden="true">{THEME_ICONS[key]}</svg><span class="sr">{label}</span></button>'
+        for key, label in zip(("auto", "light", "dark"), t["themes"]))
+    return f'<div class="theme" role="group" aria-label="{t["theme"]}">{buttons}</div>'
 
 
 def page(lang, path, title, description, body, current=None):
@@ -249,6 +291,7 @@ def page(lang, path, title, description, body, current=None):
     prefix = rel(depth)
     home = prefix + ("vi/" if lang == "vi" else "")
     other = prefix + ("" if lang == "vi" else "vi/") + path
+    other_lang = "en" if lang == "vi" else "vi"
     here = ' aria-current="page"'
     nav = "".join(f'<a href="{home}{a["slug"]}/"{here if current == a["slug"] else ""}>{a["name"]}</a>' for a in APPS)
     return f"""<!DOCTYPE html>
@@ -260,15 +303,19 @@ def page(lang, path, title, description, body, current=None):
 <meta name="description" content="{description}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
-<link rel="icon" href="{prefix}assets/img/camlid-icon-light.png">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<script>try{{var c=localStorage.getItem("cam-theme");if(c==="light"||c==="dark")document.documentElement.dataset.theme=c}}catch(e){{}}</script>
+<link rel="icon" href="{prefix}assets/img/favicon.png">
 <link rel="stylesheet" href="{prefix}assets/style.css">
-<link rel="alternate" hreflang="{'en' if lang == 'vi' else 'vi'}" href="{other}">
+<link rel="alternate" hreflang="{other_lang}" href="{other}">
 </head>
 <body>
-<a class="skip" href="#main">{'Skip to content' if lang == 'en' else 'Tới nội dung'}</a>
+<a class="skip" href="#main">{t['skip']}</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="{home}"><span class="dot" aria-hidden="true"></span>Cam Group</a>
-<nav aria-label="{t['apps']}">{nav}<a href="{GITHUB}">{t['github']}</a><a class="lang" href="{other}" hreflang="{'en' if lang == 'vi' else 'vi'}">{t['lang_name']}</a></nav>
+<nav aria-label="{t['apps']}">{nav}<a href="{GITHUB}">{t['github']}</a></nav>
+<div class="tools">{theme_switch(lang)}<a class="lang" href="{other}" hreflang="{other_lang}" lang="{other_lang}">{t['lang_name']}</a></div>
 </div></header>
 <main id="main">
 {body}
@@ -277,6 +324,7 @@ def page(lang, path, title, description, body, current=None):
 <span>© 2026 Cam Group · {t['footer']}</span>
 <span>{" · ".join(f'<a href="{GITHUB}/{a["repo"]}">{a["name"]}</a>' for a in APPS)} · <a href="{GITHUB}/cam-kit">CamKit</a></span>
 </div></footer>
+<script src="{prefix}assets/theme.js" defer></script>
 <script src="{prefix}assets/release.js" defer></script>
 </body>
 </html>
@@ -289,23 +337,27 @@ def home_page(lang):
     home = prefix + ("vi/" if lang == "vi" else "")
     cards = "".join(f"""
 <article class="card">
-{icon(a, prefix, 76)}
-<h3>{a['name']}</h3>
+{icon(a, prefix, 72)}
+<h3><a href="{home}{a['slug']}/">{a['name']}</a></h3>
 <p class="tagline">{a['tagline'][lang]}</p>
 <p>{a['summary'][lang]}</p>
-<div class="actions"><a class="btn ghost" href="{home}{a['slug']}/">{t['learn']}</a>{download_button(a, lang)}</div>
+<div class="actions"><a class="btn ghost" href="{home}{a['slug']}/" aria-label="{t['learn']}: {a['name']}">{t['learn']}</a>{download_button(a, lang)}</div>
 </article>""" for a in APPS)
-    tiles = "".join(f'<div class="tile"><h3>{x}</h3><p>{y}</p></div>' for x, y in h["tiles"])
+    art = "".join(icon(a, prefix, 128, f"icon art-{n}") for n, a in enumerate(APPS))
+    why = "".join(f'<div><h3>{x}</h3><p>{y}</p></div>' for x, y in h["tiles"])
+    links = " · ".join(f'<a href="{home}{a["slug"]}/#install">{a["name"]}</a>' for a in APPS)
     body = f"""<div class="wrap">
 <section class="hero">
-<p class="eyebrow">{h['eyebrow']}</p>
+<div class="hero-text">
 <h1>{h['h1']}</h1>
 <p class="lead">{h['lead']}</p>
 <div class="actions"><a class="btn primary" href="#apps">{h['cta']}</a><a class="btn ghost" href="{GITHUB}">{t['github']}</a></div>
+</div>
+<div class="hero-art" aria-hidden="true">{art}</div>
 </section>
-<section id="apps" aria-label="{t['apps']}"><div class="cards">{cards}</div></section>
-<section><h2>{h['why']}</h2><div class="grid">{tiles}</div></section>
-<section><h2>{h['install_h']}</h2><p>{h['install_p']}</p></section>
+<section id="apps" aria-labelledby="apps-h"><h2 id="apps-h">{h['apps_h']}</h2><div class="cards">{cards}</div></section>
+<section><h2>{h['why']}</h2><div class="why">{why}</div></section>
+<section class="band"><h2>{h['install_h']}</h2><p>{h['install_p']} {links}</p></section>
 </div>"""
     return page(lang, "", t["title_home"], t["desc_home"], body)
 
@@ -317,12 +369,12 @@ def app_page(lang, a):
     hero_shot = ""
     if a.get("hero_shot"):
         img, alt = a["hero_shot"]
-        hero_shot = f'<figure class="shots" style="margin:10px 0 0"><img src="{prefix}assets/img/{img}" alt="{alt[lang]}" width="1520"></figure>'
+        hero_shot = f'<figure class="hero-shot">{picture(prefix, img.replace(".png", ".webp"), alt[lang], lazy=False)}</figure>'
     shots = ""
     if a["shots"]:
-        figures = "".join(f'<figure><img src="{prefix}assets/img/{img}" alt="{alt[lang]}" loading="lazy"><figcaption>{cap[lang]}</figcaption></figure>'
+        figures = "".join(f'<figure>{picture(prefix, img.replace(".png", ".webp"), alt[lang])}<figcaption>{cap[lang]}</figcaption></figure>'
                           for img, alt, cap in a["shots"])
-        shots = f'<section><div class="shots two">{figures}</div></section>'
+        shots = f'<section><div class="shots">{figures}</div></section>'
     warn = ""
     if a["warn"]:
         head, text = a["warn"][lang]

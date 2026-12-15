@@ -7,7 +7,10 @@
 <meta name="description" content="Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc.">
 <meta property="og:title" content="CamLid: Gập máy lại. Agent AI vẫn tiếp tục làm việc.">
 <meta property="og:description" content="Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc.">
-<link rel="icon" href="../../assets/img/camlid-icon-light.png">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<script>try{var c=localStorage.getItem("cam-theme");if(c==="light"||c==="dark")document.documentElement.dataset.theme=c}catch(e){}</script>
+<link rel="icon" href="../../assets/img/favicon.png">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="alternate" hreflang="en" href="../../camlid/">
 </head>
@@ -15,12 +18,13 @@
 <a class="skip" href="#main">Tới nội dung</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="../../vi/"><span class="dot" aria-hidden="true"></span>Cam Group</a>
-<nav aria-label="Ứng dụng"><a href="../../vi/camlid/" aria-current="page">CamLid</a><a href="../../vi/camnotch/">CamNotch</a><a href="../../vi/camface/">CamFace</a><a href="https://github.com/vdqvinh2004">GitHub</a><a class="lang" href="../../camlid/" hreflang="en">English</a></nav>
+<nav aria-label="Ứng dụng"><a href="../../vi/camlid/" aria-current="page">CamLid</a><a href="../../vi/camnotch/">CamNotch</a><a href="../../vi/camface/">CamFace</a><a href="https://github.com/vdqvinh2004">GitHub</a></nav>
+<div class="tools"><div class="theme" role="group" aria-label="Giao diện"><button type="button" data-theme-choice="auto" aria-pressed="true" title="Tự động"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg><span class="sr">Tự động</span></button><button type="button" data-theme-choice="light" aria-pressed="false" title="Sáng"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M3.3 12.7l1.2-1.2M11.5 4.5l1.2-1.2"/></svg><span class="sr">Sáng</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="Tối"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.7A5.6 5.6 0 0 1 6.3 2.8a5.6 5.6 0 1 0 6.9 6.9z"/></svg><span class="sr">Tối</span></button></div><a class="lang" href="../../camlid/" hreflang="en" lang="en">English</a></div>
 </div></header>
 <main id="main">
 <div class="wrap">
 <section class="app-hero">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/img/camlid-icon-dark.png"><img class="icon" src="../../assets/img/camlid-icon-light.png" alt="CamLid icon" width="150" height="150"></picture>
+<span class="icon"><img class="only-light" src="../../assets/img/camlid-icon-light.webp" alt="CamLid icon" width="150" height="150"><img class="only-dark" src="../../assets/img/camlid-icon-dark.webp" alt="CamLid icon" width="150" height="150"></span>
 <div>
 <h1>CamLid</h1>
 <p class="tagline">Gập máy lại. Agent AI vẫn tiếp tục làm việc.</p>
@@ -31,7 +35,7 @@
 </div>
 </section>
 
-<section><div class="shots two"><figure><img src="../../assets/img/camlid-dashboard.png" alt="Dashboard CamLid: phiên Auto giữ Mac thức trong lúc Orca làm việc" loading="lazy"><figcaption>Auto giữ máy thức khi agent bạn chọn đang làm việc.</figcaption></figure><figure><img src="../../assets/img/camlid-agents.png" alt="Settings › Agents: các agent và nguồn nhạc được phép hoãn giấc ngủ" loading="lazy"><figcaption>Chọn agent được phép giữ máy thức: hơn 30 agent terminal, editor và model chạy local.</figcaption></figure></div></section>
+<section><div class="shots"><figure><img src="../../assets/img/camlid-dashboard.webp" alt="Dashboard CamLid: phiên Auto giữ Mac thức trong lúc Orca làm việc" width="947" height="539" loading="lazy" decoding="async"><figcaption>Auto giữ máy thức khi agent bạn chọn đang làm việc.</figcaption></figure><figure><img src="../../assets/img/camlid-agents.webp" alt="Settings › Agents: các agent và nguồn nhạc được phép hoãn giấc ngủ" width="1007" height="1366" loading="lazy" decoding="async"><figcaption>Chọn agent được phép giữ máy thức: hơn 30 agent terminal, editor và model chạy local.</figcaption></figure></div></section>
 <section><h2>Tính năng</h2><ul class="features"><li><b>Nhận ra agent.</b> Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. Không cài hook hay plugin: CamLid chỉ quan sát.</li><li><b>Auto và Timed.</b> Auto giữ máy thức khi agent bạn chọn đang chạy, xong thì cho ngủ. Timed giữ máy thức trong thời gian bạn đặt.</li><li><b>Gập máy vẫn chạy.</b> Một helper nhỏ chạy quyền root giữ máy thức khi gập, và trả lại cài đặt ngủ nếu CamLid thoát hay bị lỗi.</li><li><b>Tự dừng an toàn.</b> Pin yếu, máy nóng, rút sạc hoặc hết giờ sẽ kết thúc phiên, và menu cho biết lý do.</li><li><b>Thông báo.</b> Khi agent xong việc hoặc sắp phải dừng, gửi cả tới điện thoại qua ntfy hoặc Telegram (tuỳ chọn).</li><li><b>Cho script.</b> Lệnh camlid, Shortcuts, link camlid:// và phím tắt ⌃⌥⌘K.</li></ul></section>
 <section id="install"><h2>Cài đặt</h2>
 <p>CamLid không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
@@ -49,6 +53,7 @@ codesign -dv --verbose=2 /Applications/CamLid.app 2&gt;&amp;1 | grep Authority</
 <span>© 2026 Cam Group · Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.</span>
 <span><a href="https://github.com/vdqvinh2004/cam-lid">CamLid</a> · <a href="https://github.com/vdqvinh2004/cam-notch">CamNotch</a> · <a href="https://github.com/vdqvinh2004/cam-face">CamFace</a> · <a href="https://github.com/vdqvinh2004/cam-kit">CamKit</a></span>
 </div></footer>
+<script src="../../assets/theme.js" defer></script>
 <script src="../../assets/release.js" defer></script>
 </body>
 </html>
