@@ -283,11 +283,14 @@
 
         const head = { ready: [ICONS.laptop, T.ready], waiting: [ICONS.laptop, T.waiting], protected: [ICONS.laptop + ICONS.check, T.protected],
           grace: [ICONS.zz, T.grace], stopped: [ICONS.warn, T.stopped] }[st];
-        const mode = (key, glyph, label) => h("button", { type: "button", class: "pg-mode", "data-key": key, "aria-pressed": String(s.session === key), onclick: () => start(key) }, icon(glyph), label);
+        // The Dashboard opens from the menu bar, which is out of reach with the lid closed.
+        const mode = (key, glyph, label) => h("button", { type: "button", class: "pg-mode", "data-key": key, "aria-pressed": String(s.session === key),
+          disabled: s.lidClosed, onclick: () => start(key) }, icon(glyph), label);
         const temp = s.hot ? "45.2°C" : "31.4°C";
         swap(dash,
           h("div", { class: `pg-dash-head tone-${st}` }, icon(head[0]), h("b", null, head[1])),
-          h("div", { class: "pg-modes" }, mode("auto", ICONS.sync, T.auto), mode("timed", ICONS.timer, T.timed)),
+          h("div", { class: "pg-modes" }, mode("auto", ICONS.sync, T.auto), mode("timed", ICONS.timer, T.timed),
+            s.lidClosed ? h("p", { class: "pg-dash-note" }, T.dash_closed) : null),
           s.session === "auto" ? h("div", { class: "pg-dash-row" }, icon(ICONS.zz), h("span", null, T.sleep_done),
             h("span", { class: "pg-pop", "data-grace": "" }, st === "grace" ? fill(T.in, { t: clock((s.graceEnd - Date.now()) * 10) }) : T.after)) : null,
           h("div", { class: "pg-dash-chips" },
@@ -296,11 +299,12 @@
             h("span", null, icon(ICONS.laptop), s.lidClosed ? T.closed : T.open)),
           h("div", { class: "pg-agents" }, h("span", { class: `pg-agent${s.working ? " on" : ""}` },
             h("span", { class: "pg-agent-ico", "aria-hidden": "true" }, "✻"), h("b", null, "Claude Code"), h("small", null, s.working ? T.working : T.idle))));
-        swap(controls,
-          chip("work", s.working ? T.agent_stop : T.agent_start, null, () => act(() => {
+        const work = chip("work", s.working ? T.agent_stop : T.agent_start, null, () => act(() => {
             if (s.working && s.session === "auto") s.graceEnd = Date.now() + GRACE;
             s.working = !s.working; s.ended = false; if (s.working) s.graceEnd = 0;
-          })),
+          }));
+        work.disabled = asleep && !s.working; // a sleeping Mac runs nothing
+        swap(controls, work,
           chip("lid", s.lidClosed ? T.lid_open : T.lid_close, null, () => act(() => { s.lidClosed = !s.lidClosed; })),
           chip("power", s.charger ? T.unplug : T.plug, null, () => act(() => { s.charger = !s.charger; })),
           chip("heat", s.hot ? T.cool : T.heat, null, () => act(() => { s.hot = !s.hot; })));

@@ -103,8 +103,10 @@ APPS = [
         "min": "macOS 14",
         "tagline": {"en": "Close the lid. Your AI agents keep working.",
                     "vi": "Gập máy lại. Agent AI vẫn tiếp tục làm việc."},
-        "summary": {"en": "Keeps your Mac awake, even with the lid closed, while AI coding agents work, and lets it sleep when they finish.",
-                    "vi": "Giữ Mac thức, kể cả khi gập máy, trong lúc agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc."},
+        "summary": {"en": "Keeps your Mac awake, even with the lid closed, while it sees your AI coding agents work, and lets it sleep when they "
+                          "finish. Heat, low battery or a pulled charger stops it first.",
+                    "vi": "Giữ Mac thức, kể cả khi gập máy, trong lúc nó thấy agent AI viết code đang chạy, và cho máy ngủ khi chúng xong việc. "
+                          "Máy nóng, pin yếu hay rút sạc thì nó dừng trước."},
         "shots": [
             ("camlid-dashboard.png", {"en": "CamLid Dashboard: an Auto session keeps the Mac awake while Orca works",
                                       "vi": "Dashboard CamLid: phiên Auto giữ Mac thức trong lúc Orca làm việc"},
@@ -114,20 +116,43 @@ APPS = [
              {"en": "Pick the agents that may keep it awake: 30+ terminal agents, editors and local models.",
               "vi": "Chọn agent được phép giữ máy thức: hơn 30 agent terminal, editor và model chạy local."}),
         ],
+        # The three things CamLid is for; "features" below holds the rest.
+        "pillars": {
+            "en": [
+                ("Keeps the Mac awake", "Auto holds the Mac awake while a chosen agent works, then waits 2 minutes and lets it sleep. "
+                 "Timed holds it for a set time. With the lid closed, a small root helper keeps it awake and locks the screen.", []),
+                ("Sees your agents", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama and 30 more terminal agents, editors and local "
+                 "models. CamLid only watches: no hooks, no plugins. You pick which agents may keep the Mac awake.", []),
+                ("Layers of protection", "Any of these ends the session, and the menu says which:", [
+                    ("Heat", "macOS thermal pressure serious for 30 s, or critical at once. A 45 °C battery with the lid closed; the "
+                     "closed lid stays refused until it is below 40 °C."),
+                    ("Battery", "below 20%. Sessions run only on the charger by default, so unplugging stops one."),
+                    ("Time", "2 hours for Auto and timers, 1 hour on battery."),
+                    ("Unknown", "a sensor that cannot be read counts as unsafe, never as fine."),
+                    ("Crash", "if CamLid quits or crashes, the helper restores the sleep setting and keeps its own heat stop."),
+                ]),
+            ],
+            "vi": [
+                ("Giữ máy thức", "Auto giữ máy thức khi agent bạn chọn đang làm việc, xong thì chờ 2 phút rồi cho ngủ. Timed giữ máy "
+                 "thức trong thời gian bạn đặt. Khi gập máy, một helper nhỏ chạy quyền root giữ máy thức và khoá màn hình.", []),
+                ("Nhận ra agent", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent terminal, editor, model chạy "
+                 "local khác. CamLid chỉ quan sát: không hook, không plugin. Bạn chọn agent nào được giữ máy thức.", []),
+                ("Nhiều tầng bảo vệ", "Chỉ cần một điều dưới đây là phiên kết thúc, và menu cho biết lý do:", [
+                    ("Nhiệt", "macOS báo nhiệt mức serious trong 30 giây, hoặc critical là dừng ngay. Pin 45 °C khi gập máy; sau đó "
+                     "không cho gập máy chạy tiếp tới khi pin dưới 40 °C."),
+                    ("Pin", "dưới 20%. Mặc định phiên chỉ chạy khi cắm sạc, nên rút sạc là dừng."),
+                    ("Thời gian", "2 giờ cho Auto và hẹn giờ, 1 giờ khi chạy pin."),
+                    ("Không rõ", "cảm biến không đọc được bị coi là không an toàn, không bao giờ là ổn."),
+                    ("Sự cố", "nếu CamLid thoát hay lỗi, helper trả lại cài đặt ngủ và vẫn tự dừng khi pin quá nóng."),
+                ]),
+            ],
+        },
         "features": {
             "en": [
-                ("Sees your agents", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama and 30 more. No hooks or plugins: CamLid only watches."),
-                ("Auto and Timed", "Auto stays awake while a chosen agent works, then sleeps. Timed stays awake for a set time."),
-                ("Closed lid", "A small root helper keeps the Mac awake with the lid closed and restores the sleep setting if CamLid quits or crashes."),
-                ("Safety stops", "Low battery, heat, an unplugged charger or a time limit ends the session, and the menu says why."),
                 ("Notifications", "When work finishes or a stop is near, also to your phone through ntfy or Telegram (opt-in)."),
                 ("For scripts", "The camlid command line, Shortcuts actions, camlid:// links and the ⌃⌥⌘K shortcut."),
             ],
             "vi": [
-                ("Nhận ra agent", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. Không cài hook hay plugin: CamLid chỉ quan sát."),
-                ("Auto và Timed", "Auto giữ máy thức khi agent bạn chọn đang chạy, xong thì cho ngủ. Timed giữ máy thức trong thời gian bạn đặt."),
-                ("Gập máy vẫn chạy", "Một helper nhỏ chạy quyền root giữ máy thức khi gập, và trả lại cài đặt ngủ nếu CamLid thoát hay bị lỗi."),
-                ("Tự dừng an toàn", "Pin yếu, máy nóng, rút sạc hoặc hết giờ sẽ kết thúc phiên, và menu cho biết lý do."),
                 ("Thông báo", "Khi agent xong việc hoặc sắp phải dừng, gửi cả tới điện thoại qua ntfy hoặc Telegram (tuỳ chọn)."),
                 ("Cho script", "Lệnh camlid, Shortcuts, link camlid:// và phím tắt ⌃⌥⌘K."),
             ],
@@ -273,6 +298,7 @@ PLAYGROUND = {
             "auto": "Auto", "timed": "Timed", "sleep_done": "Sleep when done", "after": "After 2 min", "in": "In {t}",
             "working": "1 working", "idle": "idle", "open": "Open", "closed": "Closed",
             "awake": "Awake", "asleep": "Asleep", "dashboard": "CamLid Dashboard", "mac": "The Mac",
+            "dash_closed": "Lid closed: open it to change the mode.",
             "why": {
                 "none_open": "No session: macOS sleeps on its own schedule.",
                 "none_closed": "No session: the Mac sleeps when the lid closes, as usual.",
@@ -299,6 +325,7 @@ PLAYGROUND = {
             "auto": "Tự động", "timed": "Hẹn giờ", "sleep_done": "Ngủ khi xong", "after": "Sau 2 phút", "in": "Còn {t}",
             "working": "1 đang chạy", "idle": "rảnh", "open": "Mở", "closed": "Đóng",
             "awake": "Đang thức", "asleep": "Đang ngủ", "dashboard": "Dashboard CamLid", "mac": "Máy Mac",
+            "dash_closed": "Máy đang gập: mở máy để đổi chế độ.",
             "why": {
                 "none_open": "Chưa có phiên: macOS ngủ theo lịch riêng của nó.",
                 "none_closed": "Chưa có phiên: gập máy là máy ngủ, như bình thường.",
@@ -525,6 +552,12 @@ def app_page(lang, a):
         head, text = a["warn"][lang]
         warn = f'<div class="warn" role="note"><strong>{head}</strong>{text}</div>'
     features = "".join(f"<li><b>{x}.</b> {y}</li>" for x, y in a["features"][lang])
+    pillars = ""
+    if a.get("pillars"):
+        def pillar(head, text, items):
+            more = "".join(f"<li><b>{x}:</b> {y}</li>" for x, y in items)
+            return f'<div class="pillar"><h3>{head}</h3><p>{text}</p>{f"<ul>{more}</ul>" if more else ""}</div>'
+        pillars = f'<div class="pillars">{"".join(pillar(*x) for x in a["pillars"][lang])}</div>'
     steps = "".join(f"<li>{s.format(**fmt)}</li>" for s in t["steps"])
     quick = ""
     if a["quick"]:
@@ -544,7 +577,7 @@ def app_page(lang, a):
 {playground(lang, a)}
 {hero_shot}
 {shots}
-<section><h2>{t['features']}</h2><ul class="features">{features}</ul></section>
+<section><h2>{t['features']}</h2>{pillars}<ul class="features">{features}</ul></section>
 <section id="install"><h2>{t['install']}</h2>
 <p>{t['install_intro'].format(**fmt)}</p>
 <div class="actions">{download_button(a, lang)}</div>
