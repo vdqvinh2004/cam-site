@@ -332,7 +332,8 @@ footer.site a:hover { color: var(--text); }
 .pg-lid-front, .pg-lid-back { position: absolute; inset: 0; border-radius: 14px 14px 3px 3px; }
 .pg-lid-front { background: #0c0c0e; border: 9px solid #2a2a2d; border-bottom-width: 13px; overflow: hidden; }
 .pg-lid-back { background: linear-gradient(180deg, #e4e5e9, #c3c5cb); opacity: 0; transition: opacity .15s ease; }
-.pg-mac.closed .pg-lid { transform: scaleY(.022); }
+/* Closed, the lid lies on the base and is as wide as it: 1 / 0.869 of its open width. */
+.pg-mac.closed .pg-lid { transform: scale(1.1507, .022); }
 /* Shows once the lid is nearly down; on opening it goes at once. */
 .pg-mac.closed .pg-lid-back { opacity: 1; transition: opacity .2s ease .35s; }
 .pg-base { position: relative; height: 13px; border-radius: 2px 2px 12px 12px; background: linear-gradient(#d7d8dc, #9fa1a7); }
