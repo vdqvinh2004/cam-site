@@ -119,42 +119,44 @@ APPS = [
         # The three things CamLid is for; "features" below holds the rest.
         "pillars": {
             "en": [
-                ("Keeps the Mac awake", "Auto holds the Mac awake while a chosen agent works, then waits 2 minutes and lets it sleep. "
-                 "Timed holds it for a set time. With the lid closed, a small root helper keeps it awake and locks the screen.", []),
-                ("Sees your agents", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama and 30 more terminal agents, editors and local "
-                 "models. CamLid only watches: no hooks, no plugins. You pick which agents may keep the Mac awake.", []),
-                ("Layers of protection", "Any of these ends the session, and the menu says which:", [
-                    ("Heat", "macOS thermal pressure serious for 30 s, or critical at once. A 45 °C battery with the lid closed; the "
-                     "closed lid stays refused until it is below 40 °C."),
-                    ("Battery", "below 20%. Sessions run only on the charger by default, so unplugging stops one."),
-                    ("Time", "2 hours for Auto and timers, 1 hour on battery."),
-                    ("Unknown", "a sensor that cannot be read counts as unsafe, never as fine."),
-                    ("Crash", "if CamLid quits or crashes, the helper restores the sleep setting and keeps its own heat stop."),
+                ("Keeps the Mac awake", "Auto keeps the Mac awake while your agent works, then lets it sleep 2 minutes after it "
+                 "finishes. Timed keeps it awake for as long as you choose. A small helper, installed once, lets it keep going "
+                 "with the lid closed, and the screen locks as you close it.", []),
+                ("Knows when your agents work", "Claude Code, Codex, Cursor, Gemini CLI, Ollama and 30 more. CamLid only "
+                 "watches them, it changes nothing in them, and only the agents you pick can keep the Mac awake.", []),
+                ("Stops before anything goes wrong", "CamLid ends the session on its own, and tells you why, when:", [
+                    ("It gets hot", "the Mac runs hot, or the battery reaches 45 °C with the lid closed, as in a bag. "
+                     "It will not keep a closed Mac awake again until the battery cools down."),
+                    ("The battery runs low", "below 20%. By default it only works on the charger, so unplugging stops it."),
+                    ("It has run long enough", "2 hours at most, or 1 hour on battery."),
+                    ("It cannot be sure", "if a sensor cannot be read, CamLid stops rather than guess."),
+                    ("CamLid itself fails", "if it quits or crashes, your Mac goes back to sleeping as usual."),
                 ]),
             ],
             "vi": [
-                ("Giữ máy thức", "Auto giữ máy thức khi agent bạn chọn đang làm việc, xong thì chờ 2 phút rồi cho ngủ. Timed giữ máy "
-                 "thức trong thời gian bạn đặt. Khi gập máy, một helper nhỏ chạy quyền root giữ máy thức và khoá màn hình.", []),
-                ("Nhận ra agent", "Claude Code, Codex, Orca, Cursor, Gemini CLI, Ollama và hơn 30 agent terminal, editor, model chạy "
-                 "local khác. CamLid chỉ quan sát: không hook, không plugin. Bạn chọn agent nào được giữ máy thức.", []),
-                ("Nhiều tầng bảo vệ", "Chỉ cần một điều dưới đây là phiên kết thúc, và menu cho biết lý do:", [
-                    ("Nhiệt", "macOS báo nhiệt mức serious trong 30 giây, hoặc critical là dừng ngay. Pin 45 °C khi gập máy; sau đó "
-                     "không cho gập máy chạy tiếp tới khi pin dưới 40 °C."),
-                    ("Pin", "dưới 20%. Mặc định phiên chỉ chạy khi cắm sạc, nên rút sạc là dừng."),
-                    ("Thời gian", "2 giờ cho Auto và hẹn giờ, 1 giờ khi chạy pin."),
-                    ("Không rõ", "cảm biến không đọc được bị coi là không an toàn, không bao giờ là ổn."),
-                    ("Sự cố", "nếu CamLid thoát hay lỗi, helper trả lại cài đặt ngủ và vẫn tự dừng khi pin quá nóng."),
+                ("Giữ máy thức", "Auto giữ máy thức khi agent đang làm việc, xong việc 2 phút thì cho máy ngủ. Timed giữ "
+                 "máy thức bao lâu tuỳ bạn chọn. Một helper nhỏ, cài một lần, giúp máy chạy tiếp khi gập, và màn hình tự "
+                 "khoá khi bạn gập máy.", []),
+                ("Biết khi nào agent đang làm việc", "Claude Code, Codex, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. "
+                 "CamLid chỉ quan sát, không thay đổi gì trong chúng, và chỉ agent bạn chọn mới được giữ máy thức.", []),
+                ("Tự dừng trước khi có chuyện", "CamLid tự kết thúc phiên, và cho bạn biết lý do, khi:", [
+                    ("Máy nóng", "máy chạy nóng, hoặc pin lên 45 °C khi đang gập, như lúc để trong balo. Nó sẽ không "
+                     "giữ máy gập thức nữa cho tới khi pin nguội."),
+                    ("Pin yếu", "dưới 20%. Mặc định chỉ chạy khi cắm sạc, nên rút sạc là dừng."),
+                    ("Chạy đủ lâu", "tối đa 2 giờ, hoặc 1 giờ khi chạy pin."),
+                    ("Không chắc chắn", "nếu không đọc được cảm biến, CamLid dừng chứ không đoán."),
+                    ("Chính CamLid gặp lỗi", "nếu nó thoát hay bị lỗi, máy lại ngủ như bình thường."),
                 ]),
             ],
         },
         "features": {
             "en": [
                 ("Notifications", "When work finishes or a stop is near, also to your phone through ntfy or Telegram (opt-in)."),
-                ("For scripts", "The camlid command line, Shortcuts actions, camlid:// links and the ⌃⌥⌘K shortcut."),
+                ("Shortcuts", "Start and stop from the ⌃⌥⌘K shortcut or the Shortcuts app; a command line for scripts too."),
             ],
             "vi": [
                 ("Thông báo", "Khi agent xong việc hoặc sắp phải dừng, gửi cả tới điện thoại qua ntfy hoặc Telegram (tuỳ chọn)."),
-                ("Cho script", "Lệnh camlid, Shortcuts, link camlid:// và phím tắt ⌃⌥⌘K."),
+                ("Phím tắt", "Bật tắt bằng phím ⌃⌥⌘K hoặc app Phím tắt; có cả dòng lệnh cho ai viết script."),
             ],
         },
         "warn": {"en": ("Tested on one Mac", "Closed lid is qualified on a Mac17,3 with macOS 26A434. On other Macs it stays off until you choose "
