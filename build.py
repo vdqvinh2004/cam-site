@@ -219,10 +219,12 @@ APPS = [
         "features": {
             "en": [
                 ("Lock Screen widgets", "The player, batteries, Focus, weather and your next event below the clock (optional)."),
+                ("Out of the way in full screen", "Hides while a video or an app fills the screen."),
                 ("English and Tiếng Việt", "Follows your Mac's language, or pick one in Settings."),
             ],
             "vi": [
                 ("Widget màn hình khoá", "Trình phát, pin, Focus, thời tiết và sự kiện tới, dưới đồng hồ (tuỳ chọn)."),
+                ("Tự ẩn khi toàn màn hình", "Ẩn đi khi video hay ứng dụng chiếm toàn màn hình."),
                 ("English và Tiếng Việt", "Theo ngôn ngữ của máy, hoặc chọn trong Settings."),
             ],
         },

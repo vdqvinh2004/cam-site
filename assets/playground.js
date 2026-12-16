@@ -118,7 +118,7 @@
       function compact(k) {
         const elapsed = (key, color) => h("span", { class: "pg-num", style: `color:${color}`, "data-since": key }, clock(Date.now() - since[key]));
         switch (k) {
-          case "music": return [h("span", { class: "pg-art", "aria-hidden": "true" }), h("span", { class: `pg-wave${playing ? "" : " paused"}`, "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i"), h("i"))];
+          case "music": return [h("span", { class: "pg-art", "aria-hidden": "true" }), h("span", { class: `pg-wave${playing ? "" : " paused"}`, "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i"))];
           case "call": return [h("span", { class: "pg-lead" }, icon(ICONS.video), T.facetime), elapsed("call", "#30d158")];
           case "recording": return [h("span", { class: "pg-lead" }, icon(ICONS.rec), T.recording), elapsed("recording", "#ff453a")];
           case "download": return [h("span", { class: "pg-lead pg-file" }, icon(ICONS.down), T.file), h("span", { "data-progress": "" }, ring(progress, "#0a84ff"))];
@@ -127,8 +127,7 @@
           case "airpods": return [h("span", { class: "pg-lead" }, icon(ICONS.pods), T.airpods), ring(76, "#30d158")];
           case "focus": return [h("span", { class: "pg-lead" }, icon(ICONS.moon, "pg-ico indigo"), T.focus), h("span", { class: "pg-num", style: "color:#7d7aff" }, T.on)];
           case "finished": return [h("span", { class: "pg-lead pg-file" }, icon(ICONS.down), T.finished), h("span", { class: "pg-num", style: "color:#0a84ff" }, "✓")];
-          case "volume": return [h("span", { class: "pg-lead" }, icon(ICONS.speaker)),
-            h("span", { class: "pg-level" }, h("span", { class: "pg-bar" }, h("span", { style: `width:${volume}%` })), h("span", { class: "pg-num" }, `${volume}%`))];
+          case "volume": return [h("span", { class: "pg-lead" }, icon(ICONS.speaker)), ring(volume, "#fff")];
         }
         return [null, null];
       }
@@ -190,7 +189,7 @@
           if (pages.length > 1) body.push(h("div", { class: "pg-dots" }, pages.map((_, i) =>
             h("button", { type: "button", "data-key": `p${i}`, "aria-label": fill(T.page, { n: i + 1 }), "aria-current": i === page ? "true" : null, onclick: () => { page = i; render(); } }))));
         } else if (notice || list.length) {
-          face = notice === "volume" ? "level" : "compact";
+          face = "compact";
           const [lead, trail] = compact(notice || list[0]);
           body = [h("span", { class: "pg-side" }, lead), h("span", { class: "pg-gap" }), h("span", { class: "pg-side end" }, trail)];
         }

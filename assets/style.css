@@ -275,7 +275,7 @@ footer.site a:hover { color: var(--text); }
   border-radius: 0 0 14px 14px; overflow: hidden; font-size: 13px; z-index: 1;
   transition: width .35s cubic-bezier(.2, .9, .25, 1.05), height .35s cubic-bezier(.2, .9, .25, 1.05), border-radius .35s ease;
 }
-.pg-island.compact, .pg-island.level { width: min(500px, 96%); height: 34px; }
+.pg-island.compact { width: min(500px, 96%); height: 34px; }
 /* The open height is the content's, set by playground.js so the change animates. */
 .pg-island.open { width: min(560px, 96%); border-radius: 0 0 32px 32px; }
 .pg-island-toggle { position: absolute; inset: 0 0 auto; height: 34px; border: 0; background: none; cursor: pointer; z-index: 2; border-radius: 0 0 14px 14px; }
@@ -294,12 +294,11 @@ footer.site a:hover { color: var(--text); }
 .pg-wave { display: inline-flex; align-items: center; gap: 2px; height: 16px; }
 .pg-wave i { width: 3px; height: 100%; border-radius: 2px; background: #ffb340; transform-origin: center; animation: pg-wave .9s ease-in-out infinite alternate; }
 .pg-wave i:nth-child(2) { animation-duration: .7s; } .pg-wave i:nth-child(3) { animation-duration: 1.1s; }
-.pg-wave i:nth-child(4) { animation-duration: .8s; } .pg-wave i:nth-child(5) { animation-duration: 1s; }
-.pg-wave.paused i { animation-play-state: paused; transform: scaleY(.25); }
-.pg-level { display: inline-flex; align-items: center; gap: 10px; width: 100%; }
+.pg-wave i:nth-child(4) { animation-duration: .8s; }
+.pg-wave i { transition: transform .3s ease-out; }
+.pg-wave.paused i { animation: none; transform: scaleY(.3); }
 .pg-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.22); overflow: hidden; display: block; }
 .pg-bar > span { display: block; height: 100%; background: #fff; border-radius: 3px; transition: width .25s ease; }
-.pg-island.level .pg-side.end { flex: 2; }
 .pg-bubble {
   position: absolute; top: 2px; left: calc(50% + min(250px, 48%) + 8px); height: 30px; min-width: 30px; padding: 0 6px; border-radius: 15px;
   background: #000; display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .25s ease, transform .3s ease;
@@ -421,7 +420,7 @@ footer.site a:hover { color: var(--text); }
   .pg-gap { width: 40px; }
   .pg-side.end { flex: none; }
   .pg-island { width: 130px; font-size: 12px; }
-  .pg-island.compact, .pg-island.level { width: 98%; }
+  .pg-island.compact { width: 98%; }
   .pg-island-body { padding: 0 10px; }
   .pg-bubble { left: auto; right: 4px; top: 40px; }
   .pg-music-row { flex-wrap: wrap; }
