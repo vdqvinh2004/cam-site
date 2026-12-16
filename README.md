@@ -11,7 +11,8 @@ The site is for everyday users: plain language, no API names. Each app's README 
 - `build.py` holds all text and writes the pages: `index.html`, `<app>/index.html`, and the same under `vi/`. It uses
   only the Python standard library. Edit it, run `python3 build.py`, and commit the generated files with it.
 - `assets/style.css`: Light and Dark themes from `prefers-color-scheme`, or the Auto / Light / Dark switch.
-- `assets/theme.js` keeps the theme choice in `localStorage` and applies it before the first paint.
+- `assets/theme.js` runs the switch and keeps the choice in `localStorage`; a one-line script in each page's `<head>`
+  applies it before the stylesheet loads, so the page never flashes the other theme.
 - `assets/playground.js`: the *Try it* demo on each app page (the CamNotch island, the CamLid Mac and Dashboard, the
   CamFace Lock Screen). Its text comes from `PLAYGROUND` in `build.py`, as JSON in the page.
 - `assets/release.js` points each Download button at the newest release's zip and shows its version, cached for an
