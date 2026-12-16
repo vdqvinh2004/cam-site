@@ -196,7 +196,7 @@ section h3 { font-size: 19px; margin: 28px 0 12px; }
 .shots figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .shots figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 10px; }
 /* The three things an app is for, above its other features. The last pillar may hold a list, so it spans the row. */
-.pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 32px; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; margin-bottom: 32px; }
 .pillar { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .pillar:has(ul) { grid-column: 1 / -1; }
 .pillar h3 { margin: 0 0 8px; font-size: 20px; }

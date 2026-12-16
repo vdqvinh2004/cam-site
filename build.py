@@ -124,6 +124,8 @@ APPS = [
                  "with the lid closed, and the screen locks as you close it.", []),
                 ("Knows when your agents work", "Claude Code, Codex, Cursor, Gemini CLI, Ollama and 30 more. CamLid only "
                  "watches them, it changes nothing in them, and only the agents you pick can keep the Mac awake.", []),
+                ("Your agent can ask for it", "Turn on the CamLid skill in Settings and your AI agent can keep the Mac "
+                 "awake by itself for a long build, test or download, and let it sleep again when that work is done.", []),
                 ("Stops before anything goes wrong", "CamLid ends the session on its own, and tells you why, when:", [
                     ("It gets hot", "the Mac runs hot, or the battery reaches 45 °C with the lid closed, as in a bag. "
                      "It will not keep a closed Mac awake again until the battery cools down."),
@@ -139,6 +141,8 @@ APPS = [
                  "khoá khi bạn gập máy.", []),
                 ("Biết khi nào agent đang làm việc", "Claude Code, Codex, Cursor, Gemini CLI, Ollama và hơn 30 agent khác. "
                  "CamLid chỉ quan sát, không thay đổi gì trong chúng, và chỉ agent bạn chọn mới được giữ máy thức.", []),
+                ("Agent tự xin giữ máy thức", "Bật CamLid skill trong Settings là agent AI có thể tự giữ máy thức "
+                 "khi chạy build, test hay tải file lâu, và cho máy ngủ lại khi việc đó xong.", []),
                 ("Tự dừng trước khi có chuyện", "CamLid tự kết thúc phiên, và cho bạn biết lý do, khi:", [
                     ("Máy nóng", "máy chạy nóng, hoặc pin lên 45 °C khi đang gập, như lúc để trong balo. Nó sẽ không "
                      "giữ máy gập thức nữa cho tới khi pin nguội."),
@@ -192,21 +196,33 @@ APPS = [
             ("camnotch-notice.png", {"en": "A notice: AirPods Pro connected, battery 76%", "vi": "Thông báo: AirPods Pro đã kết nối, pin 76%"},
              {"en": "Device notices with their battery.", "vi": "Thông báo thiết bị kèm mức pin."}),
         ],
+        "pillars": {
+            "en": [
+                ("What's going on, at a glance", "The black area around the camera shows what matters right now: the song "
+                 "playing, a call or a screen recording with its timer, a download, your next meeting. A second one waits in "
+                 "a small bubble beside it.", []),
+                ("Open it for more", "Point at it to open it: play, pause and skip, join the meeting, pick up files you "
+                 "dropped there, see the weather. Move away and it tucks back.", []),
+                ("Quick notices", "Volume, brightness, AirPods connecting with their battery, the charger plugged in, Focus "
+                 "turned on: each shows for a moment, then gets out of the way.", []),
+            ],
+            "vi": [
+                ("Xem nhanh điều đang diễn ra", "Vùng đen quanh camera hiện điều quan trọng lúc này: bài hát đang phát, "
+                 "cuộc gọi hay đang ghi màn hình kèm thời gian, file đang tải, cuộc họp sắp tới. Việc thứ hai chờ trong "
+                 "một bong bóng nhỏ bên cạnh.", []),
+                ("Mở ra để xem thêm", "Rê chuột vào là mở: phát, dừng, chuyển bài, vào cuộc họp, lấy lại file bạn thả "
+                 "vào đó, xem thời tiết. Rời chuột là nó thu gọn lại.", []),
+                ("Thông báo gọn", "Âm lượng, độ sáng, AirPods kết nối kèm mức pin, cắm sạc, bật Focus: mỗi thứ hiện "
+                 "một lát rồi tự ẩn.", []),
+            ],
+        },
         "features": {
             "en": [
-                ("Live activities", "A track with its waveform, the next event, a call or screen recording with its timer, the app using the mic or camera, downloads and AirDrop."),
-                ("A bubble for the next one", "A second activity waits in a bubble beside the island, with +N when more are running."),
-                ("Hover to open", "Now Playing with controls, the live event with Join for meetings, a Live page, the File Tray and weather."),
-                ("System notices", "Volume, brightness, audio output, Bluetooth devices and batteries, Mac battery and Focus."),
-                ("Lock Screen widgets", "Player, batteries, Focus, weather and the next event below the clock (optional)."),
+                ("Lock Screen widgets", "The player, batteries, Focus, weather and your next event below the clock (optional)."),
                 ("English and Tiếng Việt", "Follows your Mac's language, or pick one in Settings."),
             ],
             "vi": [
-                ("Live activity", "Bài hát với sóng âm, sự kiện sắp tới, cuộc gọi hay ghi màn hình kèm đồng hồ, app đang dùng mic hoặc camera, file tải về và AirDrop."),
-                ("Bubble cho hoạt động kế tiếp", "Hoạt động thứ hai nằm trong bubble cạnh island, kèm +N khi còn nhiều hơn."),
-                ("Rê chuột để mở", "Now Playing có nút điều khiển, sự kiện đang diễn ra có nút Join, trang Live, File Tray và thời tiết."),
-                ("Thông báo hệ thống", "Âm lượng, độ sáng, đầu ra âm thanh, thiết bị Bluetooth và pin, pin Mac và Focus."),
-                ("Widget màn hình khoá", "Trình phát, pin, Focus, thời tiết và sự kiện tới dưới đồng hồ (tuỳ chọn)."),
+                ("Widget màn hình khoá", "Trình phát, pin, Focus, thời tiết và sự kiện tới, dưới đồng hồ (tuỳ chọn)."),
                 ("English và Tiếng Việt", "Theo ngôn ngữ của máy, hoặc chọn trong Settings."),
             ],
         },
@@ -224,18 +240,34 @@ APPS = [
         "summary": {"en": "Unlocks your own Mac with your face through the built-in camera, the way Face ID unlocks an iPhone. Everything stays on the Mac.",
                     "vi": "Mở khoá Mac của bạn bằng khuôn mặt qua camera có sẵn, giống Face ID trên iPhone. Mọi thứ ở lại trên máy."},
         "shots": [],
-        "features": {
+        "pillars": {
             "en": [
-                ("Face ID-style enrollment", "Look straight, then turn your head until the ring is full. Face samples go to your login Keychain; no images are kept."),
-                ("Unlock on wake", "Open the lid or wake the display and the scan starts. A match needs your face on 3 frames and a blink or small head turn."),
-                ("Careful typing", "The password goes only to the Lock Screen, never to the app in front, and only while the same session is locked."),
-                ("Safety pause", "After 3 failed scans, a restart or a wrong password, face unlock waits until you unlock once with your password."),
+                ("Unlocks when you look", "Open the lid or wake the Mac and look at the screen. CamFace recognizes you "
+                 "and unlocks, with no typing.", []),
+                ("Hard to fool with a photo", "It needs a blink or a small turn of your head, and it refuses a photo or a "
+                 "phone held up to the camera.", []),
+                ("Your password stays safe", "It is kept in your Mac's own keychain and typed only into the lock screen. "
+                 "After 3 failed tries or a restart, face unlock waits until you type your password once. No photos are "
+                 "kept.", []),
             ],
             "vi": [
-                ("Đăng ký như Face ID", "Nhìn thẳng, rồi xoay đầu tới khi vòng tròn đầy. Mẫu khuôn mặt lưu trong Keychain; không giữ ảnh nào."),
-                ("Mở khoá khi thức dậy", "Mở nắp hoặc đánh thức màn hình là bắt đầu quét. Cần khuôn mặt bạn trong 3 khung hình và một cái chớp mắt hoặc xoay đầu nhẹ."),
-                ("Gõ mật khẩu cẩn thận", "Mật khẩu chỉ gửi tới màn hình khoá, không bao giờ tới app đang mở, và chỉ khi đúng phiên đó còn khoá."),
-                ("Tạm dừng an toàn", "Sau 3 lần quét hỏng, khởi động lại hoặc sai mật khẩu, face unlock chờ tới khi bạn mở bằng mật khẩu một lần."),
+                ("Nhìn là mở", "Mở nắp hoặc đánh thức máy rồi nhìn vào màn hình. CamFace nhận ra bạn và mở khoá, "
+                 "không cần gõ gì.", []),
+                ("Khó lừa bằng ảnh", "Nó cần một cái chớp mắt hoặc xoay đầu nhẹ, và từ chối ảnh chụp hay điện thoại "
+                 "giơ trước camera.", []),
+                ("Mật khẩu được giữ an toàn", "Mật khẩu nằm trong kho khoá riêng của máy Mac và chỉ được gõ vào màn "
+                 "hình khoá. Sau 3 lần nhận diện không khớp hoặc khi khởi động lại, face unlock chờ bạn gõ mật khẩu "
+                 "một lần. Không lưu ảnh nào.", []),
+            ],
+        },
+        "features": {
+            "en": [
+                ("Stays out of the way", "A small menu bar icon you can hide, a small badge on the lock screen while it looks, and it can start with your Mac."),
+                ("English and Tiếng Việt", "Follows your Mac's language."),
+            ],
+            "vi": [
+                ("Không chiếm chỗ", "Một icon nhỏ trên thanh menu (ẩn được), một huy hiệu nhỏ trên màn hình khoá khi đang quét, và có thể tự chạy cùng máy."),
+                ("English và Tiếng Việt", "Theo ngôn ngữ của máy."),
             ],
         },
         "warn": {"en": ("Not Face ID", 'A normal camera has no depth sensor: a photo or an obvious phone screen is blocked, but a video or a mask can get through. '
