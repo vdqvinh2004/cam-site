@@ -81,7 +81,7 @@
       const ORDER = ["call", "recording", "music", "download", "event"];
       const since = {};               // activity -> start time
       const on = new Set(["music"]);  // what is running
-      let notice = null, noticeTimer = 0, expanded = false, openedAt = 0, page = 0, playing = true, volume = 50, progress = 0;
+      let notice = null, noticeTimer = 0, expanded = false, openedAt = 0, openHeight = 0, leaveTimer = 0, page = 0, playing = true, volume = 50, progress = 0;
       since.music = Date.now() - 74000;
 
       const island = h("div", { class: "pg-island" });
@@ -95,12 +95,13 @@
         h("div", { class: "pg-controls" },
           h("div", { role: "group", "aria-label": T.acts_h }, h("h3", null, T.acts_h), actButtons),
           h("div", { role: "group", "aria-label": T.notices_h }, h("h3", null, T.notices_h), noticeButtons)), said);
-      island.addEventListener("mouseenter", () => setExpanded(true));
-      island.addEventListener("mouseleave", () => setExpanded(false));
+      // A short grace before closing, so a pointer that slips past the edge does not close it.
+      island.addEventListener("mouseenter", () => { clearTimeout(leaveTimer); setExpanded(true); });
+      island.addEventListener("mouseleave", () => { clearTimeout(leaveTimer); leaveTimer = setTimeout(() => setExpanded(false), 300); });
       island.addEventListener("keydown", (e) => { if (e.key === "Escape" && expanded) { setExpanded(false); island.querySelector(".pg-island-toggle")?.focus(); } });
 
       const active = () => ORDER.filter((k) => on.has(k));
-      function setExpanded(value) { if (expanded !== value) { expanded = value; page = 0; openedAt = value ? Date.now() : 0; render(); } }
+      function setExpanded(value) { if (expanded !== value) { expanded = value; page = 0; openHeight = 0; openedAt = value ? Date.now() : 0; render(); } }
       function toggle(k) {
         if (on.has(k)) on.delete(k); else { on.add(k); since[k] = Date.now(); if (k === "download") progress = 6; }
         said.textContent = on.has(k) ? T.acts[k] : "";
@@ -169,6 +170,12 @@
             h("span", { class: "pg-num", style: "color:#ff9f0a" }, fill(T.left, { n: 20 })),
             h("button", { type: "button", class: "pg-pill", "data-key": "cal" }, T.open_cal)));
       }
+      // Open, the island is as tall as its tallest page so far: it grows to fit but never shrinks under the pointer
+      // (a shorter page would leave the pointer outside and close it). The explicit height lets the change animate.
+      function fitHeight() {
+        if (expanded) openHeight = Math.max(openHeight, island.querySelector(".pg-island-body").scrollHeight);
+        island.style.height = expanded ? `${openHeight}px` : "";
+      }
       function render() {
         const list = active();
         swap(actButtons, ORDER.map((k) => chip(`a-${k}`, T.acts[k], on.has(k), () => toggle(k))));
@@ -192,6 +199,7 @@
           h("button", { type: "button", class: "pg-island-toggle", "data-key": "island", "aria-expanded": String(expanded), "aria-label": expanded ? T.close : T.toggle,
             onclick: () => { if (!(expanded && Date.now() - openedAt < 600)) setExpanded(!expanded); } }),
           h("div", { class: "pg-island-body" }, body));
+        fitHeight();
         // The bubble holds the next activity while the island is closed; +N counts the rest.
         const second = !expanded && !notice ? list[1] : null;
         bubble.className = `pg-bubble${second ? " show" : ""}`;
@@ -215,6 +223,8 @@
         }
       }, 1000);
       render();
+      // The body is measured mid-animation, while the island still widens; measure again whenever its size changes.
+      new ResizeObserver(fitHeight).observe(island.querySelector(".pg-island-body"));
     },
 
     // ---- CamLid: a Mac with a lid, the Dashboard and the decision it leads to ----
@@ -347,7 +357,7 @@
         swap(lock,
           h("div", { class: "pg-lock-top" }, h("small", null, date), h("b", { class: "pg-lock-time" }, time)),
           s.phase === "unlocked"
-            ? h("div", { class: "pg-desktop" }, icon(ICONS.face, "pg-ico big"), h("b", null, T.unlocked))
+            ? h("div", { class: "pg-desktop" }, icon(ICONS.face, "pg-ico big"), h("b", null, T.unlocked), s.message === T.unlocked ? null : h("small", null, s.message))
             : h("div", { class: "pg-lock-user" },
               h("span", { class: `pg-avatar${s.phase === "scanning" ? " scan" : ""}` }, icon(ICONS.face, "pg-ico big")),
               h("b", null, T.user),
