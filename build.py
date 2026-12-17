@@ -73,7 +73,7 @@ HOME = {
             ("Native macOS", "SwiftUI and AppKit, system fonts and colours, Light and Dark. They follow the macOS conventions instead of a web look."),
             ("Private by design", "No accounts, no analytics. The only network call most apps make is the update check to GitHub."),
             ("One family", "Every app is built on CamKit, a shared kit for Settings, menus, language and updates, so they look and behave alike."),
-            ("Safe updates", "Updates come from GitHub releases and install only when the checksum, the signature and the version all match."),
+            ("Safe updates", "Each app looks for a new release once a day (you can turn that off). It installs only when you click Update and the checksum, the signature and the version all match."),
         ],
         "install_h": "About installing",
         "install_p": "Cam apps are signed with the Cam Group's own certificate, not an Apple Developer ID, so macOS asks you "
@@ -89,7 +89,7 @@ HOME = {
             ("Thuần macOS", "SwiftUI và AppKit, font và màu của hệ thống, Light và Dark. Theo đúng quy ước của macOS, không mang dáng web."),
             ("Riêng tư từ đầu", "Không tài khoản, không thu thập dữ liệu. Hầu hết app chỉ kết nối mạng để kiểm tra bản cập nhật trên GitHub."),
             ("Một gia đình", "Mọi app dùng chung CamKit cho Settings, menu, ngôn ngữ và cập nhật, nên trông và dùng giống nhau."),
-            ("Cập nhật an toàn", "Bản cập nhật lấy từ GitHub và chỉ được cài khi checksum, chữ ký và phiên bản đều khớp."),
+            ("Cập nhật an toàn", "Mỗi app tự tìm bản mới mỗi ngày một lần (tắt được). Bản mới chỉ được cài khi bạn bấm Update và checksum, chữ ký, phiên bản đều khớp."),
         ],
         "install_h": "Về việc cài đặt",
         "install_p": "App Cam được ký bằng chứng chỉ riêng của Cam Group, không phải Apple Developer ID, nên macOS hỏi bạn "
@@ -174,8 +174,8 @@ APPS = [
                    "Settings › Agents: chọn agent được phép giữ máy thức.", "Trong Dashboard, bấm <b>Auto</b> hoặc <b>Timed</b>."],
         },
         "privacy": {
-            "en": "History stays on the Mac and never holds prompts, code or transcripts. The only network use is the update check, and phone alerts if you turn them on.",
-            "vi": "Lịch sử ở lại trên máy và không bao giờ lưu prompt, code hay transcript. Kết nối mạng chỉ để kiểm tra cập nhật, và gửi thông báo tới điện thoại nếu bạn bật.",
+            "en": "History stays on the Mac and never holds prompts, code or transcripts. The only network use is the daily update check, which you can turn off, and phone alerts if you turn them on.",
+            "vi": "Lịch sử ở lại trên máy và không bao giờ lưu prompt, code hay transcript. Kết nối mạng chỉ để kiểm tra cập nhật mỗi ngày (tắt được), và gửi thông báo tới điện thoại nếu bạn bật.",
         },
     },
     {
@@ -235,8 +235,8 @@ APPS = [
         "warn": None,
         "quick": None,
         "privacy": {
-            "en": "Nothing leaves the Mac except the update check and, with Weather on, your location rounded to about 1 km, sent to Open-Meteo. Calendar notices carry counts, not event names.",
-            "vi": "Không có gì rời khỏi máy, trừ việc kiểm tra cập nhật và, khi bật Thời tiết, vị trí làm tròn khoảng 1 km gửi tới Open-Meteo. Thông báo lịch chỉ có số lượng, không có tên sự kiện.",
+            "en": "Nothing leaves the Mac except the daily update check, which you can turn off, and, with Weather on, your location rounded to about 1 km, sent to Open-Meteo. Calendar notices carry counts, not event names.",
+            "vi": "Không có gì rời khỏi máy, trừ việc kiểm tra cập nhật mỗi ngày (tắt được) và, khi bật Thời tiết, vị trí làm tròn khoảng 1 km gửi tới Open-Meteo. Thông báo lịch chỉ có số lượng, không có tên sự kiện.",
         },
     },
     {
@@ -289,8 +289,8 @@ APPS = [
                    "Settings › Password: nhập mật khẩu máy và bấm <b>Check and Save</b>.", "Bật <b>Unlock with your face</b>, rồi bấm <b>Lock Screen to Try</b>."],
         },
         "privacy": {
-            "en": "No images are stored. Face samples and the password live in your login Keychain. Network use: update checks and the one-time model download, all to github.com.",
-            "vi": "Không lưu ảnh. Mẫu khuôn mặt và mật khẩu nằm trong Keychain. Kết nối mạng: kiểm tra cập nhật và tải model một lần, đều tới github.com.",
+            "en": "No images are stored. Face samples and the password live in your login Keychain. Network use: the daily update check, which you can turn off, and the one-time model download, all to github.com.",
+            "vi": "Không lưu ảnh. Mẫu khuôn mặt và mật khẩu nằm trong Keychain. Kết nối mạng: kiểm tra cập nhật mỗi ngày (tắt được) và tải model một lần, đều tới github.com.",
         },
     },
 ]
@@ -307,7 +307,7 @@ PLAYGROUND = {
             "acts": {"music": "Music", "call": "FaceTime call", "recording": "Screen recording", "download": "Download", "event": "Meeting now"},
             "notices": {"power": "Plug in the charger", "airpods": "Connect AirPods", "volume": "Volume up", "focus": "Turn on Focus"},
             "facetime": "FaceTime", "video_call": "Video call", "recording": "Recording", "started": "Started {t}",
-            "file": "CamNotch-1.2.2.zip", "downloading": "Downloading", "finished": "Download finished",
+            "file": "CamNotch-1.2.3.zip", "downloading": "Downloading", "finished": "Download finished",
             "event": "Design review", "calendar": "Work", "left": "{n} min left", "open_cal": "Open Calendar",
             "track": "Late Night Drive", "artist": "Cam Radio", "prev": "Previous track", "play": "Play", "pause": "Pause", "next": "Next track",
             "power": "Power connected", "airpods": "AirPods Pro", "focus": "Focus", "on": "On", "volume": "Volume",
@@ -321,7 +321,7 @@ PLAYGROUND = {
             "acts": {"music": "Nghe nhạc", "call": "Gọi FaceTime", "recording": "Ghi màn hình", "download": "Tải file", "event": "Cuộc họp"},
             "notices": {"power": "Cắm sạc", "airpods": "Kết nối AirPods", "volume": "Tăng âm lượng", "focus": "Bật Tập trung"},
             "facetime": "FaceTime", "video_call": "Gọi video", "recording": "Đang ghi", "started": "Bắt đầu {t}",
-            "file": "CamNotch-1.2.2.zip", "downloading": "Đang tải về", "finished": "Đã tải xong",
+            "file": "CamNotch-1.2.3.zip", "downloading": "Đang tải về", "finished": "Đã tải xong",
             "event": "Họp nhóm thiết kế", "calendar": "Công việc", "left": "còn {n} phút", "open_cal": "Mở Lịch",
             "track": "Late Night Drive", "artist": "Cam Radio", "prev": "Bài trước", "play": "Phát", "pause": "Tạm dừng", "next": "Bài tiếp theo",
             "power": "Đã cắm sạc", "airpods": "AirPods Pro", "focus": "Tập trung", "on": "Bật", "volume": "Âm lượng",
