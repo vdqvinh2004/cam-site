@@ -218,11 +218,15 @@ APPS = [
         },
         "features": {
             "en": [
+                ("Calls on time", "A FaceTime or iPhone call shows the same timer as FaceTime, and Calling… until the other side "
+                 "answers. Needs the Accessibility permission."),
                 ("Lock Screen widgets", "The player, batteries, Focus, weather and your next event below the clock (optional)."),
                 ("Out of the way in full screen", "Hides while a video or an app fills the screen."),
                 ("English and Tiếng Việt", "Follows your Mac's language, or pick one in Settings."),
             ],
             "vi": [
+                ("Giờ gọi chính xác", "Cuộc gọi FaceTime hay qua iPhone hiện đúng giờ như FaceTime, và Đang gọi… cho tới khi "
+                 "bên kia bắt máy. Cần quyền Trợ năng."),
                 ("Widget màn hình khoá", "Trình phát, pin, Focus, thời tiết và sự kiện tới, dưới đồng hồ (tuỳ chọn)."),
                 ("Tự ẩn khi toàn màn hình", "Ẩn đi khi video hay ứng dụng chiếm toàn màn hình."),
                 ("English và Tiếng Việt", "Theo ngôn ngữ của máy, hoặc chọn trong Settings."),
@@ -246,8 +250,8 @@ APPS = [
             "en": [
                 ("Unlocks when you look", "Open the lid or wake the Mac and look at the screen. CamFace recognizes you "
                  "and unlocks, with no typing.", []),
-                ("Hard to fool with a photo", "It needs a blink or a small turn of your head, and it refuses a photo or a "
-                 "phone held up to the camera.", []),
+                ("Hard to fool with a photo", "It needs three clear looks in a row and a blink or a small turn of your head, "
+                 "and it refuses a photo or a phone held up to the camera.", []),
                 ("Your password stays safe", "It is kept in your Mac's own keychain and typed only into the lock screen. "
                  "After 3 failed tries or a restart, face unlock waits until you type your password once. No photos are "
                  "kept.", []),
@@ -255,8 +259,8 @@ APPS = [
             "vi": [
                 ("Nhìn là mở", "Mở nắp hoặc đánh thức máy rồi nhìn vào màn hình. CamFace nhận ra bạn và mở khoá, "
                  "không cần gõ gì.", []),
-                ("Khó lừa bằng ảnh", "Nó cần một cái chớp mắt hoặc xoay đầu nhẹ, và từ chối ảnh chụp hay điện thoại "
-                 "giơ trước camera.", []),
+                ("Khó lừa bằng ảnh", "Nó cần ba lần nhìn rõ liên tiếp cùng một cái chớp mắt hoặc xoay đầu nhẹ, và từ chối "
+                 "ảnh chụp hay điện thoại giơ trước camera.", []),
                 ("Mật khẩu được giữ an toàn", "Mật khẩu nằm trong kho khoá riêng của máy Mac và chỉ được gõ vào màn "
                  "hình khoá. Sau 3 lần nhận diện không khớp hoặc khi khởi động lại, face unlock chờ bạn gõ mật khẩu "
                  "một lần. Không lưu ảnh nào.", []),
@@ -264,10 +268,12 @@ APPS = [
         },
         "features": {
             "en": [
+                ("Tells you what to do", "While it looks, the lock screen badge says when to move closer, centre your face, add light or blink."),
                 ("Stays out of the way", "A small menu bar icon you can hide, a small badge on the lock screen while it looks, and it can start with your Mac."),
                 ("English and Tiếng Việt", "Follows your Mac's language."),
             ],
             "vi": [
+                ("Nhắc bạn cần làm gì", "Khi đang quét, huy hiệu trên màn hình khoá nhắc bạn lại gần hơn, đưa mặt vào giữa, thêm ánh sáng hoặc chớp mắt."),
                 ("Không chiếm chỗ", "Một icon nhỏ trên thanh menu (ẩn được), một huy hiệu nhỏ trên màn hình khoá khi đang quét, và có thể tự chạy cùng máy."),
                 ("English và Tiếng Việt", "Theo ngôn ngữ của máy."),
             ],
@@ -301,7 +307,7 @@ PLAYGROUND = {
             "acts": {"music": "Music", "call": "FaceTime call", "recording": "Screen recording", "download": "Download", "event": "Meeting now"},
             "notices": {"power": "Plug in the charger", "airpods": "Connect AirPods", "volume": "Volume up", "focus": "Turn on Focus"},
             "facetime": "FaceTime", "video_call": "Video call", "recording": "Recording", "started": "Started {t}",
-            "file": "CamNotch-1.1.0.dmg", "downloading": "Downloading", "finished": "Download finished",
+            "file": "CamNotch-1.2.2.zip", "downloading": "Downloading", "finished": "Download finished",
             "event": "Design review", "calendar": "Work", "left": "{n} min left", "open_cal": "Open Calendar",
             "track": "Late Night Drive", "artist": "Cam Radio", "prev": "Previous track", "play": "Play", "pause": "Pause", "next": "Next track",
             "power": "Power connected", "airpods": "AirPods Pro", "focus": "Focus", "on": "On", "volume": "Volume",
@@ -315,7 +321,7 @@ PLAYGROUND = {
             "acts": {"music": "Nghe nhạc", "call": "Gọi FaceTime", "recording": "Ghi màn hình", "download": "Tải file", "event": "Cuộc họp"},
             "notices": {"power": "Cắm sạc", "airpods": "Kết nối AirPods", "volume": "Tăng âm lượng", "focus": "Bật Tập trung"},
             "facetime": "FaceTime", "video_call": "Gọi video", "recording": "Đang ghi", "started": "Bắt đầu {t}",
-            "file": "CamNotch-1.1.0.dmg", "downloading": "Đang tải về", "finished": "Đã tải xong",
+            "file": "CamNotch-1.2.2.zip", "downloading": "Đang tải về", "finished": "Đã tải xong",
             "event": "Họp nhóm thiết kế", "calendar": "Công việc", "left": "còn {n} phút", "open_cal": "Mở Lịch",
             "track": "Late Night Drive", "artist": "Cam Radio", "prev": "Bài trước", "play": "Phát", "pause": "Tạm dừng", "next": "Bài tiếp theo",
             "power": "Đã cắm sạc", "airpods": "AirPods Pro", "focus": "Tập trung", "on": "Bật", "volume": "Âm lượng",
