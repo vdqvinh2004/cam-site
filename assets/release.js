@@ -1,4 +1,5 @@
-// Points each download button at the newest release's zip and shows its version. Without JavaScript, or when
+// Points each download button at the newest release's disk image (its zip for a release made before the image) and
+// shows its version. Without JavaScript, or when
 // GitHub's API is unreachable or rate-limited (60 requests an hour per visitor), the button keeps its
 // /releases/latest link, which works the same with one more click. An answer is kept for an hour in localStorage,
 // so moving between pages does not spend the visitor's API allowance.
@@ -27,7 +28,10 @@
       });
       if (!res.ok) return;
       const release = await res.json();
-      const zip = (release.assets || []).find((asset) => /-macos-arm64\.zip$/.test(asset.name));
+      const assets = release.assets || [];
+      // The disk image opens on a drag-to-Applications window; the zip is the in-app updater's.
+      const zip = assets.find((asset) => /-macos-arm64\.dmg$/.test(asset.name))
+        || assets.find((asset) => /-macos-arm64\.zip$/.test(asset.name));
       const version = String(release.tag_name || "").replace(/^v/, "");
       if (!zip || !/^\d+\.\d+\.\d+$/.test(version)) return;
       const found = { url: zip.browser_download_url, version, at: Date.now() };

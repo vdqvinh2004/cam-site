@@ -43,10 +43,10 @@
 <section id="install"><h2>Cài đặt</h2>
 <p>CamLid không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước này một lần; các bản sau cài ngay trong Settings › Updates.</p>
 <div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-lid" href="https://github.com/vdqvinh2004/cam-lid/releases/latest">Tải về <small data-version></small></a></div>
-<ol class="steps"><li>Bấm <b>Tải về</b> ở trên để lấy <code>CamLid-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Mở file zip và kéo <b>CamLid.app</b> vào <b>Applications</b>.</li><li>Mở CamLid. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.</li><li>Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh CamLid và nhập mật khẩu máy. CamLid sẽ mở.</li></ol>
+<ol class="steps"><li>Bấm <b>Tải về</b> ở trên để lấy <code>CamLid-&lt;version&gt;-macos-arm64.dmg</code>.</li><li>Mở file vừa tải. Trong cửa sổ hiện ra, kéo <b>CamLid</b> vào <b>Applications</b>.</li><li>Mở CamLid <b>từ Applications</b>, không mở từ ổ đĩa ảo hay thư mục Downloads: bản mở ở chỗ khác không tự cập nhật được. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.</li><li>Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh CamLid và nhập mật khẩu máy. CamLid sẽ mở.</li></ol>
 <details><summary>Hoặc gỡ chặn bằng Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamLid.app</code></pre></details>
-<details><summary>Kiểm tra file tải về trước khi mở</summary><p>Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của Cam Group, tên <i>CamLid Release Signing</i>.</p>
-<pre><code>shasum -a 256 ~/Downloads/CamLid-*-macos-arm64.zip   # phải khớp với ghi chú phiên bản
+<details><summary>Kiểm tra file tải về trước khi mở</summary><p>Ghi chú của mỗi phiên bản có SHA-256 của file .dmg. Mọi app Cam được ký bằng chứng chỉ của Cam Group, tên <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamLid-*-macos-arm64.dmg   # phải khớp với ghi chú phiên bản
 codesign -dv --verbose=2 /Applications/CamLid.app 2&gt;&amp;1 | grep Authority</code></pre></details>
 <h3>Bắt đầu</h3><ol class="steps"><li>Bấm icon CamLid trên thanh menu.</li><li>Settings › Closed Lid: bấm <b>Install helper…</b>, rồi bật <b>Keep awake with the lid closed</b>.</li><li>Settings › Agents: chọn agent được phép giữ máy thức.</li><li>Trong Dashboard, bấm <b>Auto</b> hoặc <b>Timed</b>.</li></ol>
 </section>

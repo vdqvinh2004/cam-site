@@ -43,10 +43,10 @@
 <section id="install"><h2>Install</h2>
 <p>CamNotch has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; later versions install from Settings › Updates.</p>
 <div class="actions"><a class="btn primary" data-repo="vdqvinh2004/cam-notch" href="https://github.com/vdqvinh2004/cam-notch/releases/latest">Download <small data-version></small></a></div>
-<ol class="steps"><li>Click <b>Download</b> above to get <code>CamNotch-&lt;version&gt;-macos-arm64.zip</code>.</li><li>Open the zip and drag <b>CamNotch.app</b> into <b>Applications</b>.</li><li>Open CamNotch. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.</li><li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to CamNotch. Confirm with your password, and CamNotch opens.</li></ol>
+<ol class="steps"><li>Click <b>Download</b> above to get <code>CamNotch-&lt;version&gt;-macos-arm64.dmg</code>.</li><li>Open it. In the window that appears, drag <b>CamNotch</b> onto <b>Applications</b>.</li><li>Open CamNotch <b>from Applications</b>, not from the disk image or Downloads: a copy opened elsewhere cannot update itself. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.</li><li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to CamNotch. Confirm with your password, and CamNotch opens.</li></ol>
 <details><summary>Or clear the block in Terminal</summary><pre><code>xattr -dr com.apple.quarantine /Applications/CamNotch.app</code></pre></details>
-<details><summary>Check the download first</summary><p>Every release's notes list the zip's SHA-256. All Cam apps are signed with the Cam Group certificate, named <i>CamLid Release Signing</i>.</p>
-<pre><code>shasum -a 256 ~/Downloads/CamNotch-*-macos-arm64.zip   # must match the release notes
+<details><summary>Check the download first</summary><p>Every release's notes list the disk image's SHA-256. All Cam apps are signed with the Cam Group certificate, named <i>CamLid Release Signing</i>.</p>
+<pre><code>shasum -a 256 ~/Downloads/CamNotch-*-macos-arm64.dmg   # must match the release notes
 codesign -dv --verbose=2 /Applications/CamNotch.app 2&gt;&amp;1 | grep Authority</code></pre></details>
 
 </section>

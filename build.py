@@ -21,15 +21,16 @@ UI = {
         "install_intro": "{name} has no Apple Developer ID, so macOS blocks the first launch. You do these steps once; "
                          "later versions install from Settings › Updates.",
         "steps": [
-            "Click <b>Download</b> above to get <code>{zip}-&lt;version&gt;-macos-arm64.zip</code>.",
-            "Open the zip and drag <b>{app}</b> into <b>Applications</b>.",
-            "Open {name}. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.",
+            "Click <b>Download</b> above to get <code>{zip}-&lt;version&gt;-macos-arm64.dmg</code>.",
+            "Open it. In the window that appears, drag <b>{name}</b> onto <b>Applications</b>.",
+            "Open {name} <b>from Applications</b>, not from the disk image or Downloads: a copy opened elsewhere "
+            "cannot update itself. macOS says it cannot verify the app: click <b>Done</b>, not <i>Move to Trash</i>.",
             "Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to "
             "{name}. Confirm with your password, and {name} opens.",
         ],
         "terminal": "Or clear the block in Terminal",
         "verify": "Check the download first",
-        "verify_text": "Every release's notes list the zip's SHA-256. All Cam apps are signed with the Cam Group "
+        "verify_text": "Every release's notes list the disk image's SHA-256. All Cam apps are signed with the Cam Group "
                        "certificate, named <i>CamLid Release Signing</i>.",
         "verify_cmd": "# must match the release notes",
         "footer": "Every app is free, open source and stays on your Mac.",
@@ -45,15 +46,16 @@ UI = {
         "install_intro": "{name} không có Apple Developer ID nên macOS chặn lần mở đầu tiên. Bạn chỉ làm các bước "
                          "này một lần; các bản sau cài ngay trong Settings › Updates.",
         "steps": [
-            "Bấm <b>Tải về</b> ở trên để lấy <code>{zip}-&lt;version&gt;-macos-arm64.zip</code>.",
-            "Mở file zip và kéo <b>{app}</b> vào <b>Applications</b>.",
-            "Mở {name}. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.",
+            "Bấm <b>Tải về</b> ở trên để lấy <code>{zip}-&lt;version&gt;-macos-arm64.dmg</code>.",
+            "Mở file vừa tải. Trong cửa sổ hiện ra, kéo <b>{name}</b> vào <b>Applications</b>.",
+            "Mở {name} <b>từ Applications</b>, không mở từ ổ đĩa ảo hay thư mục Downloads: bản mở ở chỗ khác "
+            "không tự cập nhật được. macOS báo không xác minh được ứng dụng: bấm <b>Done</b>, đừng bấm <i>Move to Trash</i>.",
             "Mở <b>System Settings › Privacy &amp; Security</b>, kéo xuống, bấm <b>Open Anyway</b> cạnh {name} "
             "và nhập mật khẩu máy. {name} sẽ mở.",
         ],
         "terminal": "Hoặc gỡ chặn bằng Terminal",
         "verify": "Kiểm tra file tải về trước khi mở",
-        "verify_text": "Ghi chú của mỗi phiên bản có SHA-256 của file zip. Mọi app Cam được ký bằng chứng chỉ của "
+        "verify_text": "Ghi chú của mỗi phiên bản có SHA-256 của file .dmg. Mọi app Cam được ký bằng chứng chỉ của "
                        "Cam Group, tên <i>CamLid Release Signing</i>.",
         "verify_cmd": "# phải khớp với ghi chú phiên bản",
         "footer": "Mọi app đều miễn phí, mã nguồn mở và chạy hoàn toàn trên máy bạn.",
@@ -626,7 +628,7 @@ def app_page(lang, a):
 <ol class="steps">{steps}</ol>
 <details><summary>{t['terminal']}</summary><pre><code>xattr -dr com.apple.quarantine /Applications/{a['app']}</code></pre></details>
 <details><summary>{t['verify']}</summary><p>{t['verify_text']}</p>
-<pre><code>shasum -a 256 ~/Downloads/{a['zip']}-*-macos-arm64.zip   {t['verify_cmd']}
+<pre><code>shasum -a 256 ~/Downloads/{a['zip']}-*-macos-arm64.dmg   {t['verify_cmd']}
 codesign -dv --verbose=2 /Applications/{a['app']} 2&gt;&amp;1 | grep Authority</code></pre></details>
 {quick}
 </section>
